@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 from app import create_app
 from app.auth import StaticKeyVerifier
+from app.extensions import db
 from fakes import FakeIdentityAdmin, FakePublisher
 
 ISSUER = "http://test-keycloak/auth/realms/outlift"
@@ -53,7 +54,7 @@ def identity():
 
 @pytest.fixture
 def app(keys, publisher, identity):
-    return create_app(
+    app = create_app(
         {
             "TESTING": True,
             "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
@@ -62,6 +63,11 @@ def app(keys, publisher, identity):
             "IDENTITY_ADMIN": identity,
         }
     )
+    yield app
+    # Close the in-memory database after each test (avoids ResourceWarnings about unclosed connections).
+    with app.app_context():
+        db.session.remove()
+        db.engine.dispose()
 
 
 @pytest.fixture

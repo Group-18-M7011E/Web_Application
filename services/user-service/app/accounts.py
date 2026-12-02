@@ -1,6 +1,7 @@
 import uuid
 
-from flask import current_app
+from flask import current_app, g
+from flask_smorest import abort
 from sqlalchemy import or_
 
 from . import events
@@ -23,3 +24,11 @@ def delete_account(user_id: uuid.UUID) -> None:
 
     current_app.config["IDENTITY_ADMIN"].delete_user(str(user_id))
     events.publish("user.deleted", {"user_id": str(user_id)})
+
+
+def own_profile_or_404() -> User:
+    """The logged-in user's profile; 404 if they never called PUT /api/users/me."""
+    user = db.session.get(User, g.user.id)
+    if user is None:
+        abort(404, message="Profile not found. Call PUT /api/users/me after the first login.")
+    return user

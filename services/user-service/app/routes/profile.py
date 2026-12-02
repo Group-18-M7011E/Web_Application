@@ -1,9 +1,9 @@
 from flask import g
-from flask_smorest import Blueprint, abort
+from flask_smorest import Blueprint
 from sqlalchemy import or_
 
 from .. import events
-from ..accounts import delete_account
+from ..accounts import delete_account, own_profile_or_404
 from ..auth import require_auth
 from ..extensions import db
 from ..models import Friendship, User
@@ -11,13 +11,6 @@ from ..schemas import ExportSchema, UserSchema
 
 blp = Blueprint("profile", __name__, url_prefix="/api/users", description="Own profile and account")
 BEARER = [{"bearerAuth": []}]
-
-
-def _own_profile_or_404() -> User:
-    user = db.session.get(User, g.user.id)
-    if user is None:
-        abort(404, message="Profile not found. Call PUT /api/users/me after the first login.")
-    return user
 
 
 @blp.route("/me", methods=["PUT"])
@@ -44,7 +37,7 @@ def put_me():
 @blp.response(200, UserSchema)
 @require_auth()
 def get_me():
-    return _own_profile_or_404()
+    return own_profile_or_404()
 
 
 @blp.route("/me/export", methods=["GET"])
@@ -52,7 +45,7 @@ def get_me():
 @blp.response(200, ExportSchema)
 @require_auth()
 def export_me():
-    user = _own_profile_or_404()
+    user = own_profile_or_404()
     friendships = db.session.scalars(
         db.select(Friendship).where(or_(Friendship.requester_id == user.id, Friendship.addressee_id == user.id))
     ).all()

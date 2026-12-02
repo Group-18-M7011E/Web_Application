@@ -7,7 +7,7 @@ from .auth import JwksVerifier
 from .events import RabbitPublisher
 from .extensions import db
 from .identity import KeycloakAdmin
-from .routes import admin, health, profile
+from .routes import admin, friends, health, profile
 
 
 def create_app(config: dict | None = None) -> Flask:
@@ -57,7 +57,7 @@ def create_app(config: dict | None = None) -> Flask:
 
     db.init_app(app)
     api = Api(app)
-    for blueprint in (health.blp, profile.blp, admin.blp):
+    for blueprint in (health.blp, profile.blp, friends.blp, admin.blp):
         api.register_blueprint(blueprint)
 
     with app.app_context():

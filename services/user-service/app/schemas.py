@@ -1,4 +1,4 @@
-from marshmallow import Schema, fields
+from marshmallow import Schema, fields, validate
 
 from .models import FriendshipStatus
 
@@ -23,3 +23,24 @@ class ExportSchema(Schema):
 
     profile = fields.Nested(UserSchema)
     friendships = fields.List(fields.Nested(FriendshipExportSchema))
+
+
+class FriendRequestCreateSchema(Schema):
+    username = fields.String(required=True, validate=validate.Length(min=1, max=50))
+
+
+class FriendRequestSchema(Schema):
+    id = fields.Integer(dump_only=True)
+    requester = fields.Nested(UserSchema, dump_only=True)
+    addressee = fields.Nested(UserSchema, dump_only=True)
+    status = fields.Enum(FriendshipStatus, by_value=True, dump_only=True)
+    created_at = fields.DateTime(dump_only=True)
+
+
+class FriendRequestListSchema(Schema):
+    incoming = fields.List(fields.Nested(FriendRequestSchema))
+    outgoing = fields.List(fields.Nested(FriendRequestSchema))
+
+
+class SearchQuerySchema(Schema):
+    q = fields.String(required=True, validate=validate.Length(min=2, max=50))
