@@ -1,0 +1,131 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+  color: #17222b;
+}
+
+main {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #d5dde3;
+  padding-bottom: 8px;
+}
+
+nav a {
+  color: #5b6b78;
+  text-decoration: none;
+}
+
+nav a.active {
+  color: #17222b;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 28px;
+}
+
+.muted {
+  color: #5b6b78;
+}
+
+.error {
+  color: #b3261e;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #c3ccd4;
+  border-radius: 6px;
+}
+
+input[type='number'] {
+  width: 70px;
+}
+
+button {
+  background: #1f6feb;
+  color: white;
+  border-color: #1f6feb;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: white;
+  color: #17222b;
+  border-color: #c3ccd4;
+}
+
+button.danger {
+  background: #b3261e;
+  border-color: #b3261e;
+}
+
+button.link {
+  background: none;
+  border: none;
+  color: #1f6feb;
+  padding: 0;
+}
+
+.check {
+  display: block;
+  margin: 4px 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e3e8ec;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e3e8ec;
+}
+
+tr.me {
+  font-weight: 600;
+}

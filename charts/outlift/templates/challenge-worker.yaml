@@ -1,0 +1,30 @@
+# Consumes user/friendship events from RabbitMQ and updates the challenges database.
+# No Service: nothing calls the worker, it only pulls messages from the queue.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: challenge-worker
+  labels: { app: challenge-worker, app.kubernetes.io/part-of: outlift }
+spec:
+  replicas: {{ .Values.challengeWorker.replicas }}
+  selector:
+    matchLabels: { app: challenge-worker }
+  template:
+    metadata:
+      labels: { app: challenge-worker, app.kubernetes.io/part-of: outlift }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: challenge-worker
+          image: "{{ .Values.challengeService.image.repository }}:{{ .Values.challengeService.image.tag }}"
+          command: ["python", "-m", "app.worker"]
+          env:
+            {{- include "outlift.secretEnv" (dict "root" . "name" "POSTGRES_PASSWORD" "key" "postgres-password") | nindent 12 }}
+            {{- include "outlift.secretEnv" (dict "root" . "name" "RABBITMQ_PASSWORD" "key" "rabbitmq-password") | nindent 12 }}
+            - name: DATABASE_URL
+              value: postgresql+psycopg://outlift:$(POSTGRES_PASSWORD)@postgres:5432/challenges
+            - name: RABBITMQ_URL
+              value: amqp://outlift:$(RABBITMQ_PASSWORD)@rabbitmq:5672/%2F
+          resources:
+            {{- toYaml .Values.challengeWorker.resources | nindent 12 }}

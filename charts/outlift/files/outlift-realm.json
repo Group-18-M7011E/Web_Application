@@ -1,0 +1,88 @@
+{
+  "realm": "outlift",
+  "enabled": true,
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "sslRequired": "external",
+  "roles": {
+    "realm": [
+      { "name": "user", "description": "Every registered Outlift user" },
+      { "name": "admin", "description": "Can list and delete users and challenges" },
+      {
+        "name": "default-roles-outlift",
+        "description": "Roles every new user gets",
+        "composite": true,
+        "composites": { "realm": ["user"] }
+      }
+    ]
+  },
+  "defaultRole": { "name": "default-roles-outlift" },
+  "clients": [
+    {
+      "clientId": "outlift-frontend",
+      "name": "Outlift web app",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["https://group-18-m7011e-ltu.se/*", "http://localhost:5173/*"],
+      "webOrigins": ["https://group-18-m7011e-ltu.se", "http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://group-18-m7011e-ltu.se/*##http://localhost:5173/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "outlift-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "outlift-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "user-service-admin",
+      "name": "user-service (deletes Keycloak accounts)",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${USER_SERVICE_ADMIN_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "outlift-loadtest",
+      "name": "Load test (password grant, test users only)",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "outlift-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "outlift-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-user-service-admin",
+      "enabled": true,
+      "serviceAccountClientId": "user-service-admin",
+      "clientRoles": { "realm-management": ["manage-users", "view-users"] }
+    }
+  ]
+}
