@@ -1,0 +1,52 @@
+# Local development stack: the same backing services as on the cluster.
+# Start: docker compose up -d   (reads passwords from .env, see .env.example)
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: outlift
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Same init script as in the Helm chart: creates the databases users, challenges, keycloak.
+      - ./charts/outlift/files/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outlift"]
+      interval: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: outlift
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    ports:
+      - "5672:5672"    # AMQP, used by the services
+      - "15672:15672"  # management UI in the browser
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    # start-dev: plain HTTP, no hostname checks. --import-realm loads outlift-realm.json if the realm does not exist yet.
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: outlift
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      # Same path as on the cluster, where Traefik routes /auth to Keycloak.
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HEALTH_ENABLED: "true"
+      # Filled into the ${USER_SERVICE_ADMIN_SECRET} placeholder of the realm file during import.
+      USER_SERVICE_ADMIN_SECRET: ${USER_SERVICE_ADMIN_SECRET}
+    ports: ["8080:8080"]
+    volumes:
+      - ./charts/outlift/files/outlift-realm.json:/opt/keycloak/data/import/outlift-realm.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
