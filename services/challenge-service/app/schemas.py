@@ -31,3 +31,31 @@ class WorkoutSchema(Schema):
 class WeekQuerySchema(Schema):
     # Any day of the wanted week; the whole Monday–Sunday week (UTC) is returned.
     week = fields.Date(load_default=None)
+
+
+class ChallengeCreateSchema(Schema):
+    name = fields.String(required=True, validate=validate.Length(min=1, max=100))
+    # Must be a Monday of the current or a later week (checked in the route, it needs "today").
+    week_start = fields.Date(required=True)
+    participant_ids = fields.List(fields.UUID(), load_default=list, validate=validate.Length(max=20))
+
+
+class ParticipantSchema(Schema):
+    user_id = fields.UUID(dump_only=True)
+    display_name = fields.String(dump_only=True)
+
+
+class ChallengeSchema(Schema):
+    id = fields.Integer(dump_only=True)
+    name = fields.String(dump_only=True)
+    creator_id = fields.UUID(dump_only=True)
+    week_start = fields.Date(dump_only=True)
+    created_at = fields.DateTime(dump_only=True)
+    participants = fields.List(fields.Nested(ParticipantSchema), dump_only=True)
+
+
+class LeaderboardRowSchema(Schema):
+    rank = fields.Integer(dump_only=True)
+    user_id = fields.UUID(dump_only=True)
+    display_name = fields.String(dump_only=True)
+    workouts = fields.Integer(dump_only=True)

@@ -6,7 +6,7 @@ from flask_smorest import Api
 
 from .auth import JwksVerifier
 from .extensions import db
-from .routes import health, workouts
+from .routes import challenges, health, workouts
 
 
 def create_app(config: dict | None = None) -> Flask:
@@ -43,7 +43,7 @@ def create_app(config: dict | None = None) -> Flask:
 
     db.init_app(app)
     api = Api(app)
-    for blueprint in (health.blp, workouts.blp):
+    for blueprint in (health.blp, workouts.blp, challenges.blp):
         api.register_blueprint(blueprint)
 
     with app.app_context():
