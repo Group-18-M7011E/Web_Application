@@ -9,15 +9,39 @@ ingress:
   # Answer plain HTTP requests with a redirect to HTTPS (Traefik middleware).
   redirectToHttps: true
 
-backend:
+# Passwords are NOT stored in Git. This Secret is created once by hand on the cluster (see README):
+# keys postgres-password, rabbitmq-password, keycloak-admin-password, user-service-admin-secret
+secretName: outlift-secrets
+
+postgres:
+  image: postgres:16
+  storage: 2Gi
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 512Mi }
+
+rabbitmq:
+  image: rabbitmq:4-management
+  storage: 1Gi
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 512Mi }
+
+keycloak:
+  image: quay.io/keycloak/keycloak:26.0
+  resources:
+    requests: { cpu: 100m, memory: 512Mi }
+    limits: { memory: 1Gi }
+
+userService:
   replicas: 1
   image:
-    repository: ghcr.io/group-18-m7011e/outlift-backend
+    repository: ghcr.io/group-18-m7011e/outlift-user-service
     # CI replaces this with the commit SHA after every successful build on main.
     tag: latest
   port: 5000
   resources:
-    requests: { cpu: 50m, memory: 64Mi }
+    requests: { cpu: 50m, memory: 128Mi }
     limits: { memory: 256Mi }
 
 frontend:

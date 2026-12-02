@@ -1,0 +1,88 @@
+# Keycloak: login page, user accounts, roles; issues the JWTs the services check.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keycloak-realm
+data:
+  outlift-realm.json: |
+{{ .Files.Get "files/outlift-realm.json" | indent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+  labels: { app: keycloak, app.kubernetes.io/part-of: outlift }
+spec:
+  selector: { app: keycloak }
+  ports:
+    - port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  labels: { app: keycloak, app.kubernetes.io/part-of: outlift }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: keycloak }
+  template:
+    metadata:
+      labels: { app: keycloak, app.kubernetes.io/part-of: outlift }
+    spec:
+      containers:
+        - name: keycloak
+          image: {{ .Values.keycloak.image }}
+          # Production mode. --import-realm creates the "outlift" realm on the first start only.
+          args: ["start", "--import-realm"]
+          env:
+            - name: KC_DB
+              value: postgres
+            - name: KC_DB_URL
+              value: jdbc:postgresql://postgres:5432/keycloak
+            - name: KC_DB_USERNAME
+              value: outlift
+            {{- include "outlift.secretEnv" (dict "root" . "name" "KC_DB_PASSWORD" "key" "postgres-password") | nindent 12 }}
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              value: admin
+            {{- include "outlift.secretEnv" (dict "root" . "name" "KC_BOOTSTRAP_ADMIN_PASSWORD" "key" "keycloak-admin-password") | nindent 12 }}
+            # Filled into the ${USER_SERVICE_ADMIN_SECRET} placeholder of the realm file.
+            {{- include "outlift.secretEnv" (dict "root" . "name" "USER_SERVICE_ADMIN_SECRET" "key" "user-service-admin-secret") | nindent 12 }}
+            # TLS ends at Traefik; inside the cluster Keycloak speaks plain HTTP.
+            - name: KC_HTTP_ENABLED
+              value: "true"
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+            - name: KC_HTTP_RELATIVE_PATH
+              value: /auth
+            # Public URL: links and the token issuer ("iss") always use it, also for internal requests.
+            - name: KC_HOSTNAME
+              value: https://{{ .Values.domain }}/auth
+            - name: KC_HEALTH_ENABLED
+              value: "true"
+            - name: JAVA_OPTS_KC_HEAP
+              value: "-XX:MaxRAMPercentage=70"
+          ports:
+            - containerPort: 8080
+            - name: management
+              containerPort: 9000
+          volumeMounts:
+            - name: realm
+              mountPath: /opt/keycloak/data/import
+          # The first start builds Keycloak and creates the database tables: allow up to 5 minutes.
+          startupProbe:
+            httpGet: { path: /auth/health/started, port: management }
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /auth/health/ready, port: management }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /auth/health/live, port: management }
+            periodSeconds: 30
+          resources:
+            {{- toYaml .Values.keycloak.resources | nindent 12 }}
+      volumes:
+        - name: realm
+          configMap:
+            name: keycloak-realm

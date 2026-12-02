@@ -6,11 +6,13 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py .
+# --chmod: readable for the unprivileged user below, whatever permissions the files have on the build machine.
+COPY --chmod=755 app/ app/
 
 # Run as an unprivileged user. A numeric UID lets Kubernetes verify runAsNonRoot.
 RUN useradd --uid 10001 --no-create-home app
 USER 10001
 
 EXPOSE 5000
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]
+# "app:create_app()": gunicorn calls the app factory once per worker.
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--access-logfile", "-", "app:create_app()"]

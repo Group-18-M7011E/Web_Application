@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  labels: { app: user-service, app.kubernetes.io/part-of: outlift }
+spec:
+  replicas: {{ .Values.userService.replicas }}
+  selector:
+    matchLabels: { app: user-service }
+  template:
+    metadata:
+      labels: { app: user-service, app.kubernetes.io/part-of: outlift }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: user-service
+          image: "{{ .Values.userService.image.repository }}:{{ .Values.userService.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.userService.port }}
+          env:
+            {{- include "outlift.secretEnv" (dict "root" . "name" "POSTGRES_PASSWORD" "key" "postgres-password") | nindent 12 }}
+            {{- include "outlift.secretEnv" (dict "root" . "name" "RABBITMQ_PASSWORD" "key" "rabbitmq-password") | nindent 12 }}
+            {{- include "outlift.secretEnv" (dict "root" . "name" "KEYCLOAK_ADMIN_CLIENT_SECRET" "key" "user-service-admin-secret") | nindent 12 }}
+            # $(VAR) is expanded by Kubernetes from the variables defined above.
+            - name: DATABASE_URL
+              value: postgresql+psycopg://outlift:$(POSTGRES_PASSWORD)@postgres:5432/users
+            - name: RABBITMQ_URL
+              value: amqp://outlift:$(RABBITMQ_PASSWORD)@rabbitmq:5672/%2F
+            # Internal address for the public keys and the admin API ...
+            - name: KEYCLOAK_URL
+              value: http://keycloak:8080/auth
+            # ... but tokens carry the public URL as issuer.
+            - name: KEYCLOAK_ISSUER
+              value: https://{{ .Values.domain }}/auth/realms/outlift
+          readinessProbe:
+            httpGet: { path: /api/users/health, port: {{ .Values.userService.port }} }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /api/users/health, port: {{ .Values.userService.port }} }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.userService.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  labels: { app: user-service, app.kubernetes.io/part-of: outlift }
+spec:
+  selector: { app: user-service }
+  ports:
+    - port: 80
+      targetPort: {{ .Values.userService.port }}

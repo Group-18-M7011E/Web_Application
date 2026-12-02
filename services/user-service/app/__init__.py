@@ -1,6 +1,7 @@
 import os
 
 from flask import Flask
+from sqlalchemy import text
 from flask_smorest import Api
 
 from .auth import JwksVerifier
@@ -61,9 +62,20 @@ def create_app(config: dict | None = None) -> Flask:
         api.register_blueprint(blueprint)
 
     with app.app_context():
-        # Creates missing tables at startup (no migration tool; see docs/database.md).
         from . import models  # noqa: F401  (registers the tables before create_all)
 
-        db.create_all()
+        create_tables()
 
     return app
+
+
+def create_tables() -> None:
+    """Creates missing tables at startup (no migration tool; see docs/database.md).
+
+    Several gunicorn workers and pod replicas start at the same time. On PostgreSQL an advisory lock
+    lets only one of them create the tables; the others wait and then find the tables already there.
+    """
+    with db.engine.begin() as connection:
+        if connection.dialect.name == "postgresql":
+            connection.execute(text("SELECT pg_advisory_xact_lock(7011)"))
+        db.metadata.create_all(connection)

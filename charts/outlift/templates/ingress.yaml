@@ -18,11 +18,19 @@ spec:
     - host: {{ .Values.domain }}
       http:
         paths:
-          - path: /api
+          # Traefik picks the longest matching prefix, so the order here does not matter.
+          - path: /auth
             pathType: Prefix
             backend:
               service:
-                name: backend
+                name: keycloak
+                port:
+                  number: 8080
+          - path: /api/users
+            pathType: Prefix
+            backend:
+              service:
+                name: user-service
                 port:
                   number: 80
           - path: /
