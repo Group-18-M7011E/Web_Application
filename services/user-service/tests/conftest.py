@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 
 from app import create_app
 from app.auth import StaticKeyVerifier
+from fakes import FakeIdentityAdmin, FakePublisher
 
 ISSUER = "http://test-keycloak/auth/realms/outlift"
 AUDIENCE = "outlift-api"
@@ -41,12 +42,24 @@ def other_keys():
 
 
 @pytest.fixture
-def app(keys):
+def publisher():
+    return FakePublisher()
+
+
+@pytest.fixture
+def identity():
+    return FakeIdentityAdmin()
+
+
+@pytest.fixture
+def app(keys, publisher, identity):
     return create_app(
         {
             "TESTING": True,
             "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
             "JWT_VERIFIER": StaticKeyVerifier(keys[1], ISSUER, AUDIENCE),
+            "EVENT_PUBLISHER": publisher,
+            "IDENTITY_ADMIN": identity,
         }
     )
 
@@ -81,3 +94,17 @@ def make_token(keys):
 @pytest.fixture
 def auth_header():
     return lambda token: {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def register(client, make_token, auth_header):
+    """Logs a user in for the first time (PUT /me) and returns (user_id, token)."""
+
+    def _register(username="alice", name=None, roles=("user",)):
+        user_id = str(uuid.uuid4())
+        token = make_token(sub=user_id, username=username, name=name, roles=roles)
+        response = client.put("/api/users/me", headers=auth_header(token))
+        assert response.status_code == 201, response.get_json()
+        return user_id, token
+
+    return _register

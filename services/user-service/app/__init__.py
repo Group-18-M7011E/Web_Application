@@ -4,8 +4,10 @@ from flask import Flask
 from flask_smorest import Api
 
 from .auth import JwksVerifier
+from .events import RabbitPublisher
 from .extensions import db
-from .routes import health
+from .identity import KeycloakAdmin
+from .routes import admin, health, profile
 
 
 def create_app(config: dict | None = None) -> Flask:
@@ -19,6 +21,9 @@ def create_app(config: dict | None = None) -> Flask:
         # Public URL as the browser sees it; must match the "iss" claim of the tokens exactly.
         KEYCLOAK_ISSUER=os.environ.get("KEYCLOAK_ISSUER", "http://localhost:8080/auth/realms/outlift"),
         JWT_AUDIENCE=os.environ.get("JWT_AUDIENCE", "outlift-api"),
+        RABBITMQ_URL=os.environ.get("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/%2F"),
+        KEYCLOAK_ADMIN_CLIENT_ID=os.environ.get("KEYCLOAK_ADMIN_CLIENT_ID", "user-service-admin"),
+        KEYCLOAK_ADMIN_CLIENT_SECRET=os.environ.get("KEYCLOAK_ADMIN_CLIENT_SECRET"),
         # OpenAPI / Swagger UI (REQ15), served at /api/users/docs/
         API_TITLE="Outlift user-service",
         API_VERSION="v1",
@@ -40,12 +45,25 @@ def create_app(config: dict | None = None) -> Flask:
         jwks_url = f"{app.config['KEYCLOAK_URL']}/realms/{app.config['KEYCLOAK_REALM']}/protocol/openid-connect/certs"
         app.config["JWT_VERIFIER"] = JwksVerifier(jwks_url, app.config["KEYCLOAK_ISSUER"], app.config["JWT_AUDIENCE"])
 
+    if "EVENT_PUBLISHER" not in app.config:
+        app.config["EVENT_PUBLISHER"] = RabbitPublisher(app.config["RABBITMQ_URL"])
+    if "IDENTITY_ADMIN" not in app.config:
+        app.config["IDENTITY_ADMIN"] = KeycloakAdmin(
+            app.config["KEYCLOAK_URL"],
+            app.config["KEYCLOAK_REALM"],
+            app.config["KEYCLOAK_ADMIN_CLIENT_ID"],
+            app.config["KEYCLOAK_ADMIN_CLIENT_SECRET"],
+        )
+
     db.init_app(app)
     api = Api(app)
-    api.register_blueprint(health.blp)
+    for blueprint in (health.blp, profile.blp, admin.blp):
+        api.register_blueprint(blueprint)
 
     with app.app_context():
         # Creates missing tables at startup (no migration tool; see docs/database.md).
+        from . import models  # noqa: F401  (registers the tables before create_all)
+
         db.create_all()
 
     return app
