@@ -1,29 +1,55 @@
 import { useEffect, useState } from 'react'
-
-type HealthResponse = { status: string }
+import { NavLink, Route, Routes } from 'react-router'
+import { api, errorText } from './api'
+import { displayName, logout } from './auth'
+import Account from './pages/Account'
+import ChallengeDetail from './pages/ChallengeDetail'
+import Challenges from './pages/Challenges'
+import Dashboard from './pages/Dashboard'
+import Friends from './pages/Friends'
 
 export default function App() {
-  const [message, setMessage] = useState('…')
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    // Same domain as the page: Traefik sends /api/users/... to the user-service.
-    // Locally, the Vite dev server forwards /api/users to Flask on port 5001 (see vite.config.ts).
-    fetch('/api/users/health')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        return response.json() as Promise<HealthResponse>
-      })
-      .then((data) => setMessage(data.status))
-      .catch((error: Error) => setMessage(`not reachable (${error.message})`))
+    // After every login: create/update the own profile from the token. The user-service then
+    // publishes user.upserted, so the challenge-service learns the display name.
+    api('/api/users/me', { method: 'PUT' }).then(
+      () => setReady(true),
+      (e) => setError(errorText(e)),
+    )
   }, [])
 
   return (
     <main>
-      <h1>Outlift</h1>
-      <p className="muted">Group 18 · M7011E Design of Dynamic Web Systems</p>
-      <p>
-        user-service: <strong>{message}</strong>
-      </p>
+      <header>
+        <h1>Outlift</h1>
+        <span className="muted">
+          {displayName()} ·{' '}
+          <button className="link" onClick={() => logout()}>
+            Log out
+          </button>
+        </span>
+      </header>
+      <nav>
+        <NavLink to="/" end>
+          Workouts
+        </NavLink>
+        <NavLink to="/friends">Friends</NavLink>
+        <NavLink to="/challenges">Challenges</NavLink>
+        <NavLink to="/account">Account</NavLink>
+      </nav>
+      {error && <p className="error">Could not load your profile: {error}</p>}
+      {ready && (
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/friends" element={<Friends />} />
+          <Route path="/challenges" element={<Challenges />} />
+          <Route path="/challenges/:id" element={<ChallengeDetail />} />
+          <Route path="/account" element={<Account />} />
+        </Routes>
+      )}
     </main>
   )
 }

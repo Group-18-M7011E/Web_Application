@@ -9,6 +9,8 @@ export default defineConfig({
     // "localhost" can resolve to IPv6 (::1), where Flask's dev server does not listen.
     proxy: {
       '/api/users': 'http://127.0.0.1:5001',
+      '/api/workouts': 'http://127.0.0.1:5002',
+      '/api/challenges': 'http://127.0.0.1:5002',
     },
   },
 })
