@@ -1,0 +1,48 @@
+# AppArmor profile for the PostgreSQL and RabbitMQ pods of Outlift.
+#
+# Why: on Ubuntu 26.04 the default profile that containerd gives every container
+# ("cri-containerd.apparmor.d") denies signals between the processes of a container
+# (dmesg: apparmor="DENIED" operation="signal"). PostgreSQL (pg_ctl, gosu) and
+# RabbitMQ (gosu, inet_gethost) need those signals and hang at startup.
+#
+# This profile is the containerd default profile with one change: signals are allowed.
+# A container only sees its own processes (own PID namespace), so it can still only
+# signal itself. Everything else stays denied (mounts, writes to /proc and /sys, ...).
+#
+# Install once on the node (loaded again automatically at every boot):
+#   sudo cp outlift-containers /etc/apparmor.d/ && sudo apparmor_parser -r -W /etc/apparmor.d/outlift-containers
+
+#include <tunables/global>
+
+profile outlift-containers flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  network,
+  capability,
+  file,
+  umount,
+
+  # The only difference to the containerd default profile: allow signals.
+  signal,
+
+  deny @{PROC}/* w,   # deny write for all files directly in /proc (not in a subdir)
+  # deny write to files not in /proc/<number>/** or /proc/sys/**
+  deny @{PROC}/{[^1-9],[^1-9][^0-9],[^1-9s][^0-9y][^0-9s],[^1-9][^0-9][^0-9][^0-9]*}/** w,
+  deny @{PROC}/sys/[^k]** w,  # deny /proc/sys except /proc/sys/k* (effectively /proc/sys/kernel)
+  deny @{PROC}/sys/kernel/{?,??,[^s][^h][^m]**} w,  # deny everything except shm* in /proc/sys/kernel/
+  deny @{PROC}/sysrq-trigger rwklx,
+  deny @{PROC}/kcore rwklx,
+
+  deny mount,
+
+  deny /sys/[^f]*/** wklx,
+  deny /sys/f[^s]*/** wklx,
+  deny /sys/fs/[^c]*/** wklx,
+  deny /sys/fs/c[^g]*/** wklx,
+  deny /sys/fs/cg[^r]*/** wklx,
+  deny /sys/firmware/** rwklx,
+  deny /sys/kernel/security/** rwklx,
+
+  # suppress ptrace denials when using 'ps' inside a container
+  ptrace (trace,read,tracedby,readby) peer=outlift-containers,
+}

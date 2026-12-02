@@ -32,6 +32,12 @@ spec:
     metadata:
       labels: { app: postgres, app.kubernetes.io/part-of: outlift }
     spec:
+      securityContext:
+        # Own AppArmor profile instead of containerd's default, which on Ubuntu 26.04 blocks signals
+        # between processes in the container. Must be installed on the node once (deploy/apparmor/).
+        appArmorProfile:
+          type: Localhost
+          localhostProfile: outlift-containers
       containers:
         - name: postgres
           image: {{ .Values.postgres.image }}
