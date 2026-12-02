@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        service: [user-service]
+        service: [user-service, challenge-service]
     defaults:
       run:
         working-directory: services/${{ matrix.service }}
@@ -76,6 +76,8 @@ jobs:
         include:
           - component: user-service
             context: services/user-service
+          - component: challenge-service
+            context: services/challenge-service
           - component: frontend
             context: frontend
     steps:
@@ -111,7 +113,7 @@ jobs:
         env:
           TAG: ${{ github.sha }}
         # yq is preinstalled on GitHub's Ubuntu runners.
-        run: yq -i '.userService.image.tag = strenv(TAG) | .frontend.image.tag = strenv(TAG)' charts/outlift/values.yaml
+        run: yq -i '.userService.image.tag = strenv(TAG) | .challengeService.image.tag = strenv(TAG) | .frontend.image.tag = strenv(TAG)' charts/outlift/values.yaml
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"

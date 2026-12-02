@@ -33,6 +33,20 @@ spec:
                 name: user-service
                 port:
                   number: 80
+          - path: /api/challenges
+            pathType: Prefix
+            backend:
+              service:
+                name: challenge-service
+                port:
+                  number: 80
+          - path: /api/workouts
+            pathType: Prefix
+            backend:
+              service:
+                name: challenge-service
+                port:
+                  number: 80
           - path: /
             pathType: Prefix
             backend:
