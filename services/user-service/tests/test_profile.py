@@ -75,3 +75,39 @@ def test_delete_me_without_profile_still_deletes_keycloak_account(client, make_t
 
     assert response.status_code == 204
     assert identity.deleted == [user_id]
+
+
+def test_concurrent_first_put_me_returns_200_not_500(client, make_token, auth_header, monkeypatch):
+    """Two first logins at the same moment (e.g. two tabs): both requests see "no profile yet" and both insert.
+
+    The second insert hits the primary key; it must then update the existing profile instead of failing.
+    """
+    from app.routes import profile
+
+    user_id = "6f1c2b9a-0000-4c3d-8e9f-0a1b2c3d4e5f"
+    token = make_token(sub=user_id, name="Alice")
+    assert client.put("/api/users/me", headers=auth_header(token)).status_code == 201
+
+    real_find_user = profile._find_user
+    calls = []
+
+    def stale_on_first_call(uid):
+        # Simulates the other request: the row exists, but this request did not see it yet.
+        calls.append(uid)
+        return None if len(calls) == 1 else real_find_user(uid)
+
+    monkeypatch.setattr(profile, "_find_user", stale_on_first_call)
+
+    response = client.put("/api/users/me", headers=auth_header(make_token(sub=user_id, name="Alice B")))
+
+    assert response.status_code == 200
+    assert response.get_json()["display_name"] == "Alice B"
+
+
+def test_put_me_with_username_of_other_account_returns_409(client, register, make_token, auth_header):
+    register("alice")
+    other_account = make_token(sub="6f1c2b9a-0000-4c3d-8e9f-0a1b2c3d4e5f", username="alice")
+
+    response = client.put("/api/users/me", headers=auth_header(other_account))
+
+    assert response.status_code == 409
