@@ -28,6 +28,18 @@ docker-compose.yml       Local PostgreSQL, RabbitMQ and Keycloak for development
 
 Pushes to other branches and pull requests only run step 2. Nothing is deployed from them.
 
+## One-time cluster setup: AppArmor profile
+
+On Ubuntu 26.04, containerd's default AppArmor profile blocks signals between the processes of a
+container, so PostgreSQL and RabbitMQ hang at startup. Their pods use the profile in
+[deploy/apparmor/outlift-containers](deploy/apparmor/outlift-containers) instead (same rules, signals allowed).
+Install it once on the node; Ubuntu loads it again at every boot:
+
+```bash
+scp deploy/apparmor/outlift-containers k3s:/tmp/
+ssh -t k3s 'sudo cp /tmp/outlift-containers /etc/apparmor.d/ && sudo apparmor_parser -r -W /etc/apparmor.d/outlift-containers'
+```
+
 ## One-time cluster setup: secrets
 
 Passwords are never stored in Git. Create them once on the VM (namespace `myapp`):
