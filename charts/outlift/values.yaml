@@ -38,7 +38,8 @@ userService:
     requests: {cpu: 50m, memory: 128Mi}
     limits: {memory: 256Mi}
 challengeService:
-  replicas: 1
+  # 2 replicas: the load test showed this service as the bottleneck with one pod (docs/performance.md).
+  replicas: 2
   image:
     repository: ghcr.io/group-18-m7011e/outlift-challenge-service
     # CI replaces this with the commit SHA after every successful build on main.

@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,keycloak: login,"gaierror(8, 'nodename nor servname provided, or not known')",1,2026-12-04T16:21:26Z,2026-12-04T16:21:26Z

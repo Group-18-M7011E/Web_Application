@@ -15,3 +15,7 @@ dist/
 
 # Local secrets
 .env
+
+# Load test
+loadtest/results/
+loadtest/.venv/
