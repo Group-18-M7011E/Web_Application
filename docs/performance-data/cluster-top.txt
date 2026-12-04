@@ -1,0 +1,1116 @@
+== 17:09:56
+challenge-service-6cbd6858d9-wnnj9   2m     117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     634Mi   
+postgres-0                           22m    80Mi    
+rabbitmq-0                           153m   171Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   560m   14%   4777Mi   60%   
+== 17:10:11
+challenge-service-6cbd6858d9-wnnj9   2m     117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           31m    80Mi    
+rabbitmq-0                           174m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   581m   14%   4783Mi   60%   
+== 17:10:26
+challenge-service-6cbd6858d9-wnnj9   2m     116Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           31m    80Mi    
+rabbitmq-0                           229m   171Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   469m   11%   4784Mi   60%   
+== 17:10:42
+challenge-service-6cbd6858d9-wnnj9   2m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m    55Mi    
+frontend-544976f697-xbjrx            1m    12Mi    
+keycloak-784f6456b7-5k42h            4m    634Mi   
+postgres-0                           22m   80Mi    
+rabbitmq-0                           84m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m    129Mi   
+m7011e-vm-18   490m   12%   4787Mi   60%   
+== 17:10:57
+challenge-service-6cbd6858d9-wnnj9   1m     117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           22m    80Mi    
+rabbitmq-0                           220m   237Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   485m   12%   4783Mi   60%   
+== 17:11:13
+challenge-service-6cbd6858d9-wnnj9   2m     117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           24m    80Mi    
+rabbitmq-0                           161m   171Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   563m   14%   4790Mi   60%   
+== 17:11:28
+challenge-service-6cbd6858d9-wnnj9   2m     117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           34m    80Mi    
+rabbitmq-0                           195m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   692m   17%   4787Mi   60%   
+== 17:11:44
+challenge-service-6cbd6858d9-wnnj9   41m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            9m     635Mi   
+postgres-0                           38m    81Mi    
+rabbitmq-0                           226m   170Mi   
+user-service-7b9c5dc749-9x5rn        12m    129Mi   
+m7011e-vm-18   616m   15%   4789Mi   60%   
+== 17:11:59
+challenge-service-6cbd6858d9-wnnj9   42m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     634Mi   
+postgres-0                           36m    81Mi    
+rabbitmq-0                           130m   170Mi   
+user-service-7b9c5dc749-9x5rn        9m     129Mi   
+m7011e-vm-18   641m   16%   4792Mi   60%   
+== 17:12:15
+challenge-service-6cbd6858d9-wnnj9   46m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           34m    81Mi    
+rabbitmq-0                           168m   210Mi   
+user-service-7b9c5dc749-9x5rn        12m    129Mi   
+m7011e-vm-18   705m   17%   4774Mi   60%   
+== 17:12:30
+challenge-service-6cbd6858d9-wnnj9   50m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            17m    634Mi   
+postgres-0                           40m    80Mi    
+rabbitmq-0                           205m   170Mi   
+user-service-7b9c5dc749-9x5rn        12m    129Mi   
+m7011e-vm-18   670m   16%   4772Mi   60%   
+== 17:12:45
+challenge-service-6cbd6858d9-wnnj9   43m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     634Mi   
+postgres-0                           25m    80Mi    
+rabbitmq-0                           159m   170Mi   
+user-service-7b9c5dc749-9x5rn        9m     129Mi   
+m7011e-vm-18   629m   15%   4792Mi   60%   
+== 17:13:01
+challenge-service-6cbd6858d9-wnnj9   35m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           36m    81Mi    
+rabbitmq-0                           165m   170Mi   
+user-service-7b9c5dc749-9x5rn        6m     129Mi   
+m7011e-vm-18   553m   13%   4805Mi   60%   
+== 17:13:16
+challenge-service-6cbd6858d9-wnnj9   32m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           26m    80Mi    
+rabbitmq-0                           120m   170Mi   
+user-service-7b9c5dc749-9x5rn        6m     129Mi   
+m7011e-vm-18   552m   13%   4796Mi   60%   
+== 17:13:32
+challenge-service-6cbd6858d9-wnnj9   43m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           26m    80Mi    
+rabbitmq-0                           168m   170Mi   
+user-service-7b9c5dc749-9x5rn        7m     129Mi   
+m7011e-vm-18   600m   15%   4797Mi   60%   
+== 17:13:47
+challenge-service-6cbd6858d9-wnnj9   42m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           35m    79Mi    
+rabbitmq-0                           228m   170Mi   
+user-service-7b9c5dc749-9x5rn        10m    130Mi   
+m7011e-vm-18   688m   17%   4796Mi   60%   
+== 17:14:03
+challenge-service-6cbd6858d9-wnnj9   47m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           37m    79Mi    
+rabbitmq-0                           128m   170Mi   
+user-service-7b9c5dc749-9x5rn        13m    129Mi   
+m7011e-vm-18   654m   16%   4794Mi   60%   
+== 17:14:18
+challenge-service-6cbd6858d9-wnnj9   45m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     634Mi   
+postgres-0                           36m    79Mi    
+rabbitmq-0                           167m   170Mi   
+user-service-7b9c5dc749-9x5rn        9m     129Mi   
+m7011e-vm-18   624m   15%   4805Mi   60%   
+== 17:14:34
+challenge-service-6cbd6858d9-wnnj9   25m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     634Mi   
+postgres-0                           32m    79Mi    
+rabbitmq-0                           141m   170Mi   
+user-service-7b9c5dc749-9x5rn        4m     130Mi   
+m7011e-vm-18   598m   14%   4800Mi   60%   
+== 17:14:49
+challenge-service-6cbd6858d9-wnnj9   31m    118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            390m   637Mi   
+postgres-0                           64m    93Mi    
+rabbitmq-0                           168m   208Mi   
+user-service-7b9c5dc749-9x5rn        10m    129Mi   
+m7011e-vm-18   930m   23%   4819Mi   60%   
+== 17:15:05
+challenge-service-6cbd6858d9-wnnj9   203m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     637Mi   
+postgres-0                           67m    93Mi    
+rabbitmq-0                           163m   170Mi   
+user-service-7b9c5dc749-9x5rn        34m    130Mi   
+m7011e-vm-18   886m   22%   4820Mi   60%   
+== 17:15:20
+challenge-service-6cbd6858d9-wnnj9   186m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           79m    92Mi    
+rabbitmq-0                           194m   170Mi   
+user-service-7b9c5dc749-9x5rn        34m    130Mi   
+m7011e-vm-18   928m   23%   4797Mi   60%   
+== 17:15:36
+challenge-service-6cbd6858d9-wnnj9   202m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           79m    92Mi    
+rabbitmq-0                           110m   170Mi   
+user-service-7b9c5dc749-9x5rn        41m    129Mi   
+m7011e-vm-18   868m   21%   4783Mi   60%   
+== 17:15:51
+challenge-service-6cbd6858d9-wnnj9   183m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           74m    93Mi    
+rabbitmq-0                           307m   170Mi   
+user-service-7b9c5dc749-9x5rn        41m    129Mi   
+m7011e-vm-18   898m   22%   4825Mi   60%   
+== 17:16:06
+challenge-service-6cbd6858d9-wnnj9   209m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           77m    93Mi    
+rabbitmq-0                           6m     170Mi   
+user-service-7b9c5dc749-9x5rn        39m    129Mi   
+m7011e-vm-18   867m   21%   4783Mi   60%   
+== 17:16:22
+challenge-service-6cbd6858d9-wnnj9   204m   117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           77m    93Mi    
+rabbitmq-0                           6m     170Mi   
+user-service-7b9c5dc749-9x5rn        35m    129Mi   
+m7011e-vm-18   1029m   25%   4852Mi   61%   
+== 17:16:37
+challenge-service-6cbd6858d9-wnnj9   207m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           80m    93Mi    
+rabbitmq-0                           212m   239Mi   
+user-service-7b9c5dc749-9x5rn        35m    129Mi   
+m7011e-vm-18   831m   20%   4804Mi   60%   
+== 17:16:53
+challenge-service-6cbd6858d9-wnnj9   202m   117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           77m    93Mi    
+rabbitmq-0                           138m   170Mi   
+user-service-7b9c5dc749-9x5rn        38m    129Mi   
+m7011e-vm-18   952m   23%   4860Mi   61%   
+== 17:17:08
+challenge-service-6cbd6858d9-wnnj9   196m   117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           70m    93Mi    
+rabbitmq-0                           153m   239Mi   
+user-service-7b9c5dc749-9x5rn        38m    130Mi   
+m7011e-vm-18   721m   18%   4784Mi   60%   
+== 17:17:24
+challenge-service-6cbd6858d9-wnnj9   202m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           77m    93Mi    
+rabbitmq-0                           212m   170Mi   
+user-service-7b9c5dc749-9x5rn        41m    129Mi   
+m7011e-vm-18   1005m   25%   4788Mi   60%   
+== 17:17:39
+challenge-service-6cbd6858d9-wnnj9   208m   117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     636Mi   
+postgres-0                           76m    93Mi    
+rabbitmq-0                           163m   170Mi   
+user-service-7b9c5dc749-9x5rn        36m    130Mi   
+m7011e-vm-18   746m   18%   4783Mi   60%   
+== 17:17:55
+challenge-service-6cbd6858d9-wnnj9   199m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     636Mi   
+postgres-0                           58m    92Mi    
+rabbitmq-0                           166m   170Mi   
+user-service-7b9c5dc749-9x5rn        35m    129Mi   
+m7011e-vm-18   929m   23%   4791Mi   60%   
+== 17:18:10
+challenge-service-6cbd6858d9-wnnj9   55m    117Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            162m   638Mi   
+postgres-0                           26m    93Mi    
+rabbitmq-0                           136m   170Mi   
+user-service-7b9c5dc749-9x5rn        35m    129Mi   
+m7011e-vm-18   318m   7%    4785Mi   60%   
+== 17:18:26
+challenge-service-6cbd6858d9-wnnj9   218m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            162m   638Mi   
+postgres-0                           116m   93Mi    
+rabbitmq-0                           232m   228Mi   
+user-service-7b9c5dc749-9x5rn        10m    130Mi   
+m7011e-vm-18   1621m   40%   4797Mi   60%   
+== 17:18:41
+challenge-service-6cbd6858d9-wnnj9   218m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            194m   639Mi   
+postgres-0                           123m   93Mi    
+rabbitmq-0                           232m   228Mi   
+user-service-7b9c5dc749-9x5rn        79m    130Mi   
+m7011e-vm-18   1170m   29%   4792Mi   60%   
+== 17:18:57
+challenge-service-6cbd6858d9-wnnj9   360m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            194m   639Mi   
+postgres-0                           117m   93Mi    
+rabbitmq-0                           134m   170Mi   
+user-service-7b9c5dc749-9x5rn        74m    130Mi   
+m7011e-vm-18   1178m   29%   4793Mi   60%   
+== 17:19:12
+challenge-service-6cbd6858d9-wnnj9   353m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     638Mi   
+postgres-0                           119m   93Mi    
+rabbitmq-0                           165m   170Mi   
+user-service-7b9c5dc749-9x5rn        67m    130Mi   
+m7011e-vm-18   1172m   29%   4798Mi   60%   
+== 17:19:28
+challenge-service-6cbd6858d9-wnnj9   391m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     638Mi   
+postgres-0                           129m   93Mi    
+rabbitmq-0                           167m   170Mi   
+user-service-7b9c5dc749-9x5rn        80m    130Mi   
+m7011e-vm-18   1252m   31%   4794Mi   60%   
+== 17:19:43
+challenge-service-6cbd6858d9-wnnj9   376m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     638Mi   
+postgres-0                           123m   93Mi    
+rabbitmq-0                           110m   170Mi   
+user-service-7b9c5dc749-9x5rn        80m    130Mi   
+m7011e-vm-18   1279m   31%   4787Mi   60%   
+== 17:19:59
+challenge-service-6cbd6858d9-wnnj9   361m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     638Mi   
+postgres-0                           127m   93Mi    
+rabbitmq-0                           6m     170Mi   
+user-service-7b9c5dc749-9x5rn        70m    130Mi   
+m7011e-vm-18   1225m   30%   4789Mi   60%   
+== 17:20:14
+challenge-service-6cbd6858d9-wnnj9   395m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     638Mi   
+postgres-0                           116m   93Mi    
+rabbitmq-0                           208m   210Mi   
+user-service-7b9c5dc749-9x5rn        76m    130Mi   
+m7011e-vm-18   1352m   33%   4829Mi   60%   
+== 17:20:30
+challenge-service-6cbd6858d9-wnnj9   384m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     638Mi   
+postgres-0                           134m   93Mi    
+rabbitmq-0                           220m   170Mi   
+user-service-7b9c5dc749-9x5rn        85m    130Mi   
+m7011e-vm-18   1255m   31%   4792Mi   60%   
+== 17:20:45
+challenge-service-6cbd6858d9-wnnj9   397m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     638Mi   
+postgres-0                           130m   93Mi    
+rabbitmq-0                           181m   170Mi   
+user-service-7b9c5dc749-9x5rn        74m    130Mi   
+m7011e-vm-18   1426m   35%   4856Mi   61%   
+== 17:21:01
+challenge-service-6cbd6858d9-wnnj9   390m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            7m     638Mi   
+postgres-0                           123m   94Mi    
+rabbitmq-0                           186m   171Mi   
+user-service-7b9c5dc749-9x5rn        81m    130Mi   
+m7011e-vm-18   1239m   30%   4793Mi   60%   
+== 17:21:16
+challenge-service-6cbd6858d9-wnnj9   158m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     638Mi   
+postgres-0                           71m    93Mi    
+rabbitmq-0                           211m   235Mi   
+user-service-7b9c5dc749-9x5rn        31m    130Mi   
+m7011e-vm-18   781m   19%   4854Mi   61%   
+== 17:21:32
+challenge-service-6cbd6858d9-wnnj9   12m    119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            563m   641Mi   
+postgres-0                           67m    93Mi    
+rabbitmq-0                           129m   170Mi   
+user-service-7b9c5dc749-9x5rn        11m    130Mi   
+m7011e-vm-18   1264m   31%   4789Mi   60%   
+== 17:21:47
+challenge-service-6cbd6858d9-wnnj9   356m   118Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            755m   921Mi   
+postgres-0                           180m   94Mi    
+rabbitmq-0                           139m   170Mi   
+user-service-7b9c5dc749-9x5rn        76m    130Mi   
+m7011e-vm-18   2425m   60%   5075Mi   63%   
+== 17:22:03
+challenge-service-6cbd6858d9-wnnj9   580m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     921Mi   
+postgres-0                           186m   95Mi    
+rabbitmq-0                           151m   170Mi   
+user-service-7b9c5dc749-9x5rn        138m   130Mi   
+m7011e-vm-18   1562m   39%   5080Mi   64%   
+== 17:22:18
+challenge-service-6cbd6858d9-wnnj9   582m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           186m   95Mi    
+rabbitmq-0                           207m   170Mi   
+user-service-7b9c5dc749-9x5rn        125m   130Mi   
+m7011e-vm-18   1801m   45%   5082Mi   64%   
+== 17:22:34
+challenge-service-6cbd6858d9-wnnj9   648m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           181m   94Mi    
+rabbitmq-0                           98m    170Mi   
+user-service-7b9c5dc749-9x5rn        137m   130Mi   
+m7011e-vm-18   1604m   40%   5087Mi   64%   
+== 17:22:49
+challenge-service-6cbd6858d9-wnnj9   605m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           198m   94Mi    
+rabbitmq-0                           187m   170Mi   
+user-service-7b9c5dc749-9x5rn        113m   130Mi   
+m7011e-vm-18   1769m   44%   5103Mi   64%   
+== 17:23:05
+challenge-service-6cbd6858d9-wnnj9   603m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           173m   94Mi    
+rabbitmq-0                           174m   170Mi   
+user-service-7b9c5dc749-9x5rn        125m   129Mi   
+m7011e-vm-18   1573m   39%   5127Mi   64%   
+== 17:23:20
+challenge-service-6cbd6858d9-wnnj9   637m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           173m   94Mi    
+rabbitmq-0                           154m   171Mi   
+user-service-7b9c5dc749-9x5rn        119m   130Mi   
+m7011e-vm-18   1814m   45%   5116Mi   64%   
+== 17:23:35
+challenge-service-6cbd6858d9-wnnj9   637m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           177m   94Mi    
+rabbitmq-0                           86m    170Mi   
+user-service-7b9c5dc749-9x5rn        119m   130Mi   
+m7011e-vm-18   1648m   41%   5138Mi   64%   
+== 17:23:51
+challenge-service-6cbd6858d9-wnnj9   639m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     920Mi   
+postgres-0                           177m   83Mi    
+rabbitmq-0                           86m    170Mi   
+user-service-7b9c5dc749-9x5rn        132m   130Mi   
+m7011e-vm-18   1761m   44%   5108Mi   64%   
+== 17:24:06
+challenge-service-6cbd6858d9-wnnj9   639m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           189m   82Mi    
+rabbitmq-0                           242m   170Mi   
+user-service-7b9c5dc749-9x5rn        130m   130Mi   
+m7011e-vm-18   1616m   40%   5169Mi   65%   
+== 17:24:22
+challenge-service-6cbd6858d9-wnnj9   655m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           185m   82Mi    
+rabbitmq-0                           91m    170Mi   
+user-service-7b9c5dc749-9x5rn        134m   130Mi   
+m7011e-vm-18   1740m   43%   5109Mi   64%   
+== 17:24:37
+challenge-service-6cbd6858d9-wnnj9   487m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           150m   86Mi    
+rabbitmq-0                           204m   170Mi   
+user-service-7b9c5dc749-9x5rn        103m   129Mi   
+m7011e-vm-18   865m   21%   5180Mi   65%   
+== 17:24:53
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           24m    82Mi    
+rabbitmq-0                           192m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   572m   14%   5129Mi   64%   
+== 17:25:08
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    82Mi    
+rabbitmq-0                           192m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     130Mi   
+m7011e-vm-18   574m   14%   5084Mi   64%   
+== 17:25:23
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           24m    82Mi    
+rabbitmq-0                           112m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   457m   11%   5081Mi   64%   
+== 17:25:39
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           23m    82Mi    
+rabbitmq-0                           192m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   537m   13%   5090Mi   64%   
+== 17:25:54
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           26m    82Mi    
+rabbitmq-0                           128m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   505m   12%   5092Mi   64%   
+== 17:26:10
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    82Mi    
+rabbitmq-0                           237m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   544m   13%   5092Mi   64%   
+== 17:26:25
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           27m    82Mi    
+rabbitmq-0                           110m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   521m   13%   5076Mi   63%   
+== 17:26:41
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           20m    82Mi    
+rabbitmq-0                           213m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   518m   12%   5062Mi   63%   
+== 17:26:56
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    82Mi    
+rabbitmq-0                           112m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   476m   11%   5062Mi   63%   
+== 17:27:12
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           21m    82Mi    
+rabbitmq-0                           160m   171Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   516m   12%   5069Mi   63%   
+== 17:27:27
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           29m    82Mi    
+rabbitmq-0                           233m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   531m   13%   5064Mi   63%   
+== 17:27:42
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    82Mi    
+rabbitmq-0                           233m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   556m   13%   5066Mi   63%   
+== 17:27:58
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           21m    82Mi    
+rabbitmq-0                           156m   237Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   549m   13%   5065Mi   63%   
+== 17:28:13
+challenge-service-6cbd6858d9-wnnj9   1m    119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m    55Mi    
+frontend-544976f697-xbjrx            1m    12Mi    
+keycloak-784f6456b7-5k42h            4m    920Mi   
+postgres-0                           39m   83Mi    
+rabbitmq-0                           65m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m    129Mi   
+m7011e-vm-18   488m   12%   5067Mi   63%   
+== 17:28:29
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           28m    82Mi    
+rabbitmq-0                           127m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   603m   15%   5065Mi   63%   
+== 17:28:44
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           30m    76Mi    
+rabbitmq-0                           234m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   605m   15%   5059Mi   63%   
+== 17:29:00
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           24m    76Mi    
+rabbitmq-0                           170m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   533m   13%   5062Mi   63%   
+== 17:29:15
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           22m    76Mi    
+rabbitmq-0                           118m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   523m   13%   5057Mi   63%   
+== 17:29:31
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           24m    75Mi    
+rabbitmq-0                           202m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   548m   13%   5060Mi   63%   
+== 17:29:46
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           30m    76Mi    
+rabbitmq-0                           228m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   592m   14%   5062Mi   63%   
+== 17:30:01
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           17m    76Mi    
+rabbitmq-0                           142m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   525m   13%   5061Mi   63%   
+== 17:30:17
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           28m    76Mi    
+rabbitmq-0                           202m   171Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   533m   13%   5064Mi   63%   
+== 17:30:32
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           28m    76Mi    
+rabbitmq-0                           108m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   581m   14%   5060Mi   63%   
+== 17:30:48
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           29m    76Mi    
+rabbitmq-0                           209m   171Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   542m   13%   5065Mi   63%   
+== 17:31:03
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     920Mi   
+postgres-0                           20m    75Mi    
+rabbitmq-0                           115m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   630m   15%   5051Mi   63%   
+== 17:31:19
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     920Mi   
+postgres-0                           28m    77Mi    
+rabbitmq-0                           227m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   533m   13%   5052Mi   63%   
+== 17:31:34
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    76Mi    
+rabbitmq-0                           227m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   571m   14%   5048Mi   63%   
+== 17:31:50
+challenge-service-6cbd6858d9-wnnj9   2m    119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m    55Mi    
+frontend-544976f697-xbjrx            1m    12Mi    
+keycloak-784f6456b7-5k42h            5m    920Mi   
+postgres-0                           25m   76Mi    
+rabbitmq-0                           90m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m    130Mi   
+m7011e-vm-18   498m   12%   5050Mi   63%   
+== 17:32:05
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           25m    76Mi    
+rabbitmq-0                           247m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   540m   13%   5049Mi   63%   
+== 17:32:21
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           23m    76Mi    
+rabbitmq-0                           146m   241Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   534m   13%   5080Mi   64%   
+== 17:32:36
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           23m    76Mi    
+rabbitmq-0                           144m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   563m   14%   5048Mi   63%   
+== 17:32:51
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     920Mi   
+postgres-0                           26m    76Mi    
+rabbitmq-0                           184m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   620m   15%   5142Mi   64%   
+== 17:33:07
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    76Mi    
+rabbitmq-0                           184m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   538m   13%   5105Mi   64%   
+== 17:33:22
+challenge-service-6cbd6858d9-wnnj9   1m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           25m    75Mi    
+rabbitmq-0                           178m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   618m   15%   5178Mi   65%   
+== 17:33:38
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           25m    73Mi    
+rabbitmq-0                           136m   171Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   381m   9%    5104Mi   64%   
+== 17:33:53
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           24m    73Mi    
+rabbitmq-0                           182m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   623m   15%   5107Mi   64%   
+== 17:34:09
+challenge-service-6cbd6858d9-wnnj9   2m    119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m    55Mi    
+frontend-544976f697-xbjrx            1m    12Mi    
+keycloak-784f6456b7-5k42h            5m    920Mi   
+postgres-0                           18m   73Mi    
+rabbitmq-0                           96m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m    129Mi   
+m7011e-vm-18   329m   8%    5102Mi   64%   
+== 17:34:24
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           25m    72Mi    
+rabbitmq-0                           168m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   638m   15%   5109Mi   64%   
+== 17:34:40
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     919Mi   
+postgres-0                           21m    72Mi    
+rabbitmq-0                           175m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   363m   9%    5101Mi   64%   
+== 17:34:55
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           25m    72Mi    
+rabbitmq-0                           236m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   664m   16%   5107Mi   64%   
+== 17:35:10
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           31m    73Mi    
+rabbitmq-0                           123m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   373m   9%    5065Mi   63%   
+== 17:35:26
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            4m     919Mi   
+postgres-0                           20m    72Mi    
+rabbitmq-0                           132m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   619m   15%   5070Mi   63%   
+== 17:35:41
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     919Mi   
+postgres-0                           26m    73Mi    
+rabbitmq-0                           228m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   332m   8%    5065Mi   63%   
+== 17:35:57
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           26m    73Mi    
+rabbitmq-0                           157m   170Mi   
+user-service-7b9c5dc749-9x5rn        1m     129Mi   
+m7011e-vm-18   520m   13%   5062Mi   63%   
+== 17:36:12
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     919Mi   
+postgres-0                           24m    73Mi    
+rabbitmq-0                           117m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   497m   12%   5066Mi   63%   
+== 17:36:28
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     919Mi   
+postgres-0                           26m    72Mi    
+rabbitmq-0                           164m   208Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   534m   13%   5063Mi   63%   
+== 17:36:43
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     919Mi   
+postgres-0                           19m    72Mi    
+rabbitmq-0                           220m   171Mi   
+user-service-7b9c5dc749-9x5rn        2m     130Mi   
+m7011e-vm-18   628m   15%   5060Mi   63%   
+== 17:36:59
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            5m     920Mi   
+postgres-0                           25m    73Mi    
+rabbitmq-0                           187m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   530m   13%   5061Mi   63%   
+== 17:37:14
+challenge-service-6cbd6858d9-wnnj9   132m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            622m   928Mi   
+postgres-0                           34m    84Mi    
+rabbitmq-0                           211m   171Mi   
+user-service-7b9c5dc749-9x5rn        19m    130Mi   
+m7011e-vm-18   575m   14%   5094Mi   64%   
+== 17:37:29
+challenge-service-6cbd6858d9-wnnj9   132m   119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            622m   928Mi   
+postgres-0                           166m   85Mi    
+rabbitmq-0                           105m   170Mi   
+user-service-7b9c5dc749-9x5rn        114m   130Mi   
+m7011e-vm-18   2571m   64%   4945Mi   62%   
+== 17:37:45
+challenge-service-6cbd6858d9-wnnj9   768m    120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m      55Mi    
+frontend-544976f697-xbjrx            1m      12Mi    
+keycloak-784f6456b7-5k42h            1110m   765Mi   
+postgres-0                           243m    84Mi    
+rabbitmq-0                           102m    170Mi   
+user-service-7b9c5dc749-9x5rn        114m    130Mi   
+m7011e-vm-18   2502m   62%   5010Mi   63%   
+== 17:38:00
+challenge-service-6cbd6858d9-wnnj9   900m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            40m    765Mi   
+postgres-0                           245m   84Mi    
+rabbitmq-0                           260m   170Mi   
+user-service-7b9c5dc749-9x5rn        187m   130Mi   
+m7011e-vm-18   2054m   51%   4955Mi   62%   
+== 17:38:16
+challenge-service-6cbd6858d9-wnnj9   893m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     763Mi   
+postgres-0                           240m   85Mi    
+rabbitmq-0                           94m    170Mi   
+user-service-7b9c5dc749-9x5rn        192m   130Mi   
+m7011e-vm-18   2153m   53%   5021Mi   63%   
+== 17:38:31
+challenge-service-6cbd6858d9-wnnj9   947m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            3m     763Mi   
+postgres-0                           256m   85Mi    
+rabbitmq-0                           147m   241Mi   
+user-service-7b9c5dc749-9x5rn        194m   130Mi   
+m7011e-vm-18   2116m   52%   4956Mi   62%   
+== 17:38:47
+challenge-service-6cbd6858d9-wnnj9   898m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            19m    764Mi   
+postgres-0                           247m   85Mi    
+rabbitmq-0                           112m   170Mi   
+user-service-7b9c5dc749-9x5rn        199m   130Mi   
+m7011e-vm-18   2217m   55%   5023Mi   63%   
+== 17:39:02
+challenge-service-6cbd6858d9-wnnj9   943m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           241m   85Mi    
+rabbitmq-0                           91m    170Mi   
+user-service-7b9c5dc749-9x5rn        178m   130Mi   
+m7011e-vm-18   2002m   50%   4943Mi   62%   
+== 17:39:18
+challenge-service-6cbd6858d9-wnnj9   896m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     764Mi   
+postgres-0                           245m   85Mi    
+rabbitmq-0                           184m   210Mi   
+user-service-7b9c5dc749-9x5rn        188m   130Mi   
+m7011e-vm-18   2182m   54%   4945Mi   62%   
+== 17:39:33
+challenge-service-6cbd6858d9-wnnj9   941m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           248m   85Mi    
+rabbitmq-0                           184m   210Mi   
+user-service-7b9c5dc749-9x5rn        184m   130Mi   
+m7011e-vm-18   2031m   50%   4945Mi   62%   
+== 17:39:49
+challenge-service-6cbd6858d9-wnnj9   933m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           241m   85Mi    
+rabbitmq-0                           130m   170Mi   
+user-service-7b9c5dc749-9x5rn        152m   130Mi   
+m7011e-vm-18   2279m   56%   4939Mi   62%   
+== 17:40:04
+challenge-service-6cbd6858d9-wnnj9   956m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            6m     764Mi   
+postgres-0                           259m   85Mi    
+rabbitmq-0                           164m   170Mi   
+user-service-7b9c5dc749-9x5rn        188m   130Mi   
+m7011e-vm-18   2101m   52%   4924Mi   62%   
+== 17:40:19
+challenge-service-6cbd6858d9-wnnj9   975m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           169m   85Mi    
+rabbitmq-0                           144m   236Mi   
+user-service-7b9c5dc749-9x5rn        192m   130Mi   
+m7011e-vm-18   2176m   54%   4924Mi   62%   
+== 17:40:35
+challenge-service-6cbd6858d9-wnnj9   201m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           25m    85Mi    
+rabbitmq-0                           131m   170Mi   
+user-service-7b9c5dc749-9x5rn        10m    130Mi   
+m7011e-vm-18   432m   10%   4923Mi   62%   
+== 17:40:50
+challenge-service-6cbd6858d9-wnnj9   201m   120Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            8m     765Mi   
+postgres-0                           30m    85Mi    
+rabbitmq-0                           179m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   666m   16%   4919Mi   61%   
+== 17:41:06
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            5m     764Mi   
+postgres-0                           30m    85Mi    
+rabbitmq-0                           116m   208Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   471m   11%   4942Mi   62%   
+== 17:41:21
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     13Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           20m    84Mi    
+rabbitmq-0                           266m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   760m   19%   4910Mi   61%   
+== 17:41:37
+challenge-service-6cbd6858d9-wnnj9   2m     119Mi   
+challenge-worker-86d94fc58b-nmx6m    1m     55Mi    
+frontend-544976f697-xbjrx            1m     12Mi    
+keycloak-784f6456b7-5k42h            4m     764Mi   
+postgres-0                           29m    85Mi    
+rabbitmq-0                           170m   170Mi   
+user-service-7b9c5dc749-9x5rn        2m     129Mi   
+m7011e-vm-18   466m   11%   4951Mi   62%   
