@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime, timezone
 
-from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Integer, String, Uuid
+from sqlalchemy import CheckConstraint, Date, DateTime, Float, ForeignKey, Integer, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .extensions import db
@@ -54,6 +54,23 @@ class Workout(db.Model):
     type: Mapped[str] = mapped_column(String(50))
     duration_min: Mapped[int] = mapped_column(Integer)
     note: Mapped[str | None] = mapped_column(String(500))
+
+    exercises: Mapped[list["WorkoutExercise"]] = relationship(
+        cascade="all, delete-orphan", order_by="WorkoutExercise.id"
+    )
+
+
+class WorkoutExercise(db.Model):
+    """One strength exercise of a workout: weight x sets x reps (see app/exercises.py)."""
+
+    __tablename__ = "workout_exercises"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    workout_id: Mapped[int] = mapped_column(ForeignKey("workouts.id", ondelete="CASCADE"), index=True)
+    exercise: Mapped[str] = mapped_column(String(20))
+    weight_kg: Mapped[float] = mapped_column(Float)
+    sets: Mapped[int] = mapped_column(Integer)
+    reps: Mapped[int] = mapped_column(Integer)
 
 
 class Challenge(db.Model):

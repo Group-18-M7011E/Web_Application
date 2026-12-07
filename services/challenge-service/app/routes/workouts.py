@@ -5,7 +5,7 @@ from flask_smorest import Blueprint, abort
 
 from ..auth import require_auth
 from ..extensions import db
-from ..models import Workout
+from ..models import Workout, WorkoutExercise
 from ..schemas import WeekQuerySchema, WorkoutCreateSchema, WorkoutSchema
 from ..weeks import week_bounds
 
@@ -26,6 +26,7 @@ def log_workout(data):
         type=data["type"],
         duration_min=data["duration_min"],
         note=data["note"],
+        exercises=[WorkoutExercise(**entry) for entry in data["exercises"]],
     )
     db.session.add(workout)
     db.session.commit()

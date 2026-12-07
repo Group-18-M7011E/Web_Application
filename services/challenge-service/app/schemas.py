@@ -2,8 +2,17 @@ from datetime import datetime, timedelta, timezone
 
 from marshmallow import Schema, ValidationError, fields, validate, validates
 
+from .exercises import EXERCISES
+
 # Small tolerance for clocks that are a bit ahead of the server's clock.
 FUTURE_TOLERANCE = timedelta(minutes=1)
+
+
+class ExerciseEntrySchema(Schema):
+    exercise = fields.String(required=True, validate=validate.OneOf(list(EXERCISES)))
+    weight_kg = fields.Float(required=True, validate=validate.Range(min=0, max=500))
+    sets = fields.Integer(required=True, validate=validate.Range(min=1, max=20))
+    reps = fields.Integer(required=True, validate=validate.Range(min=1, max=100))
 
 
 class WorkoutCreateSchema(Schema):
@@ -12,6 +21,7 @@ class WorkoutCreateSchema(Schema):
     note = fields.String(load_default=None, allow_none=True, validate=validate.Length(max=500))
     # Without a time zone in the input, UTC is assumed. Missing → now.
     performed_at = fields.AwareDateTime(load_default=None, default_timezone=timezone.utc)
+    exercises = fields.List(fields.Nested(ExerciseEntrySchema), load_default=list, validate=validate.Length(max=10))
 
     @validates("performed_at")
     def not_in_future(self, value, **kwargs):
@@ -26,6 +36,7 @@ class WorkoutSchema(Schema):
     type = fields.String(dump_only=True)
     duration_min = fields.Integer(dump_only=True)
     note = fields.String(dump_only=True, allow_none=True)
+    exercises = fields.List(fields.Nested(ExerciseEntrySchema), dump_only=True)
 
 
 class WeekQuerySchema(Schema):
@@ -59,3 +70,20 @@ class LeaderboardRowSchema(Schema):
     user_id = fields.UUID(dump_only=True)
     display_name = fields.String(dump_only=True)
     workouts = fields.Integer(dump_only=True)
+
+
+class PersonalGoalSchema(Schema):
+    exercise = fields.String(dump_only=True)
+    label = fields.String(dump_only=True)
+    unit = fields.String(dump_only=True)
+    last_week_best = fields.Float(dump_only=True, allow_none=True)
+    target = fields.Integer(dump_only=True)
+    this_week_best = fields.Float(dump_only=True)
+    done = fields.Boolean(dump_only=True)
+
+
+class PersonalChallengeSchema(Schema):
+    week_start = fields.Date(dump_only=True)
+    goals = fields.List(fields.Nested(PersonalGoalSchema), dump_only=True)
+    reached = fields.Integer(dump_only=True)
+    total = fields.Integer(dump_only=True)
