@@ -5,9 +5,10 @@ from flask_smorest import Blueprint, abort
 from sqlalchemy import and_, func
 
 from ..auth import require_auth
+from ..exercises import personal_challenge
 from ..extensions import db
 from ..models import Challenge, ChallengeParticipant, UserProfile, Workout, are_friends
-from ..schemas import ChallengeCreateSchema, ChallengeSchema, LeaderboardRowSchema
+from ..schemas import ChallengeCreateSchema, ChallengeSchema, LeaderboardRowSchema, PersonalChallengeSchema
 from ..weeks import is_monday, week_bounds, week_start
 
 blp = Blueprint("challenges", __name__, url_prefix="/api/challenges", description="Weekly challenges between friends")
@@ -84,6 +85,14 @@ def list_challenges():
         .order_by(Challenge.week_start.desc(), Challenge.id.desc())
     ).all()
     return [_to_dict(c) for c in challenges]
+
+
+@blp.route("/personal", methods=["GET"])
+@blp.doc(security=BEARER, description="Your personal weekly goals: 80 % of last week's best session per exercise.")
+@blp.response(200, PersonalChallengeSchema)
+@require_auth()
+def get_personal_challenge():
+    return personal_challenge(g.user.id, datetime.now(timezone.utc).date())
 
 
 @blp.route("/<int:challenge_id>", methods=["GET"])

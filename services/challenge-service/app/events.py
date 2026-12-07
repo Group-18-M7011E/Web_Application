@@ -8,7 +8,7 @@ import uuid
 from sqlalchemy import or_
 
 from .extensions import db
-from .models import Challenge, ChallengeParticipant, FriendshipCopy, UserProfile, Workout, ordered_pair
+from .models import Challenge, ChallengeParticipant, FriendshipCopy, UserProfile, Workout, WorkoutExercise, ordered_pair
 
 MAX_NAME_LENGTH = 100
 
@@ -49,6 +49,12 @@ def _user_deleted(payload: dict) -> None:
         db.session.delete(challenge)
     db.session.flush()
     db.session.execute(db.delete(ChallengeParticipant).where(ChallengeParticipant.user_id == user_id))
+    # Exercises first: a bulk delete skips ORM cascades, and SQLite (tests) does not enforce ON DELETE CASCADE.
+    db.session.execute(
+        db.delete(WorkoutExercise).where(
+            WorkoutExercise.workout_id.in_(db.select(Workout.id).where(Workout.user_id == user_id))
+        )
+    )
     db.session.execute(db.delete(Workout).where(Workout.user_id == user_id))
     db.session.execute(
         db.delete(FriendshipCopy).where(or_(FriendshipCopy.user_a == user_id, FriendshipCopy.user_b == user_id))
