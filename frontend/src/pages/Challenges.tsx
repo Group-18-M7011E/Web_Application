@@ -46,7 +46,7 @@ export default function Challenges() {
     <section>
       <h2>New weekly challenge</h2>
       <p className="muted">Whoever logs the most workouts in that week (Monday–Sunday, UTC) wins.</p>
-      <form onSubmit={create}>
+      <form onSubmit={create} className="panel">
         <div className="row">
           <input placeholder="Name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} required />
           <select value={week} onChange={(e) => setWeek(e.target.value)}>
@@ -60,7 +60,9 @@ export default function Challenges() {
             <input type="checkbox" checked={invited.includes(f.id)} onChange={() => toggle(f.id)} /> {f.display_name}
           </label>
         ))}
-        <button type="submit">Create</button>
+        <div className="form-actions">
+          <button type="submit">Create challenge</button>
+        </div>
       </form>
       {error && <p className="error">{error}</p>}
 

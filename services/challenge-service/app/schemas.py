@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta, timezone
 
-from marshmallow import Schema, ValidationError, fields, validate, validates
+from marshmallow import Schema, ValidationError, fields, validate, validates, validates_schema
 
 from .exercises import EXERCISES
 
@@ -22,6 +22,11 @@ class WorkoutCreateSchema(Schema):
     # Without a time zone in the input, UTC is assumed. Missing → now.
     performed_at = fields.AwareDateTime(load_default=None, default_timezone=timezone.utc)
     exercises = fields.List(fields.Nested(ExerciseEntrySchema), load_default=list, validate=validate.Length(max=10))
+
+    @validates_schema
+    def exercises_only_for_strength(self, data, **kwargs):
+        if data.get("exercises") and data.get("type") != "strength":
+            raise ValidationError("Exercises can only be logged for strength workouts.", field_name="exercises")
 
     @validates("performed_at")
     def not_in_future(self, value, **kwargs):

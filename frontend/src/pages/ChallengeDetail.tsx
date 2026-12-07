@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { api, errorText } from '../api'
 import { currentUserId, isAdmin } from '../auth'
+import Avatar from '../Avatar'
 import type { Challenge, LeaderboardRow } from '../types'
 
 const REFRESH_MS = 10_000 // the leaderboard updates itself by polling every 10 seconds
@@ -57,8 +58,15 @@ export default function ChallengeDetail() {
         <tbody>
           {rows.map((row) => (
             <tr key={row.user_id} className={row.user_id === currentUserId() ? 'me' : undefined}>
-              <td>{row.rank}</td>
-              <td>{row.display_name}</td>
+              <td>
+                <span className={row.rank === 1 ? 'rank first' : 'rank'}>{row.rank}</span>
+              </td>
+              <td>
+                <span className="person">
+                  <Avatar name={row.display_name} />
+                  {row.display_name}
+                </span>
+              </td>
               <td>{row.workouts}</td>
             </tr>
           ))}

@@ -93,3 +93,19 @@ def test_user_deleted_event_removes_exercises(app, make_token, log):
         handle_event("user.deleted", {"user_id": user_id})
 
     assert count_exercises(app) == 0
+
+
+@pytest.mark.parametrize("workout_type", ["running", "cycling", "other"])
+def test_exercises_on_non_strength_workout_return_422(client, alice, auth_header, workout_type):
+    body = {"type": workout_type, "duration_min": 30, "exercises": [bench()]}
+
+    response = client.post("/api/workouts", json=body, headers=auth_header(alice))
+
+    assert response.status_code == 422
+    assert "exercises" in str(response.get_json())
+
+
+def test_non_strength_workout_without_exercises_still_works(client, alice, auth_header):
+    response = client.post("/api/workouts", json={"type": "running", "duration_min": 30}, headers=auth_header(alice))
+
+    assert response.status_code == 201
