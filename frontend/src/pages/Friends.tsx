@@ -1,5 +1,6 @@
 import { type FormEvent, useCallback, useEffect, useState } from 'react'
 import { api, errorText } from '../api'
+import Avatar from '../Avatar'
 import type { FriendRequest, User } from '../types'
 
 type Requests = { incoming: FriendRequest[]; outgoing: FriendRequest[] }
@@ -43,15 +44,18 @@ export default function Friends() {
   return (
     <section>
       <h2>Find friends</h2>
-      <form onSubmit={search} className="row">
+      <form onSubmit={search} className="row panel">
         <input placeholder="Username (min. 2 characters)" value={query} onChange={(e) => setQuery(e.target.value)} />
         <button type="submit">Search</button>
       </form>
       <ul className="list">
         {results.map((u) => (
           <li key={u.id}>
-            <span>
-              {u.display_name} <span className="muted">@{u.username}</span>
+            <span className="person">
+              <Avatar name={u.display_name} />
+              <span>
+                {u.display_name} <span className="muted">@{u.username}</span>
+              </span>
             </span>
             <button onClick={() => run(() => api('/api/users/me/friend-requests', { method: 'POST', body: { username: u.username } }))}>
               Add friend
@@ -66,7 +70,10 @@ export default function Friends() {
       <ul className="list">
         {requests.incoming.map((r) => (
           <li key={r.id}>
-            <span>{r.requester.display_name}</span>
+            <span className="person">
+              <Avatar name={r.requester.display_name} />
+              {r.requester.display_name}
+            </span>
             <span>
               <button onClick={() => run(() => api(`/api/users/me/friend-requests/${r.id}/accept`, { method: 'POST' }))}>
                 Accept
@@ -85,7 +92,10 @@ export default function Friends() {
           <ul className="list">
             {requests.outgoing.map((r) => (
               <li key={r.id}>
-                <span>{r.addressee.display_name}</span>
+                <span className="person">
+                  <Avatar name={r.addressee.display_name} />
+                  {r.addressee.display_name}
+                </span>
                 <button className="secondary" onClick={() => run(() => api(`/api/users/me/friend-requests/${r.id}`, { method: 'DELETE' }))}>
                   Withdraw
                 </button>
@@ -99,8 +109,11 @@ export default function Friends() {
       <ul className="list">
         {friends.map((f) => (
           <li key={f.id}>
-            <span>
-              {f.display_name} <span className="muted">@{f.username}</span>
+            <span className="person">
+              <Avatar name={f.display_name} />
+              <span>
+                {f.display_name} <span className="muted">@{f.username}</span>
+              </span>
             </span>
             <button className="secondary" onClick={() => run(() => api(`/api/users/me/friends/${f.id}`, { method: 'DELETE' }))}>
               Remove
