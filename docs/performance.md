@@ -3,6 +3,8 @@
 **Result:** Outlift served 173 requests/s from 400 simulated users with a median response time of 88 ms.
 Up to 200 users everything scaled linearly. The bottleneck is the **challenge-service**: one pod with two
 gunicorn sync workers. At 400 users its tail latency tripled while the database and the node still had headroom.
+A second replica now runs; a re-run could not show its effect because the test data had grown, which points at
+the next suspected bottleneck: query cost and response size of the workout data (documented, not worked on).
 
 Measured on 4 Dec 2026 against the live system (https://group-18-m7011e-ltu.se).
 
@@ -57,11 +59,42 @@ Memory stayed flat in all runs (challenge-service 120 MiB, user-service 130 MiB,
 3. **It runs out of worker slots, not CPU.** The pod has 2 gunicorn sync workers, so it handles 2 requests at a time; a worker also stays blocked while it waits for PostgreSQL. Its CPU grew linearly up to 200 users (about 8 millicores per request/s), but at 400 users it reached 0.91 cores instead of the ≈ 1.2 cores linear growth predicts, and throughput was 173 instead of ≈ 185 requests/s: requests queue in front of the two workers.
 4. **The rest has headroom.** PostgreSQL used 0.25 cores, the whole node 54 % of its CPU, memory was flat.
 
-### Ways to remove it (not implemented yet)
+### Ways to remove it
 
-- **Scale out:** `challengeService.replicas: 2` (or a HorizontalPodAutoscaler on CPU). The service is stateless, so replicas share the load behind its Kubernetes Service.
+- **Scale out (done):** `challengeService.replicas: 2` (or a HorizontalPodAutoscaler on CPU). The service is stateless, so replicas share the load behind its Kubernetes Service. Its effect could not be measured cleanly, see the re-run below.
 - **More concurrency per pod:** gunicorn `--workers 4` or `--threads 4` (gthread), so a request waiting for the database does not block a whole worker.
 - **Cheaper leaderboard polls:** cache the leaderboard per challenge for a few seconds, or add a composite index on `workouts(user_id, performed_at)` that matches the leaderboard query.
+
+## Re-run with two challenge-service replicas
+
+After the change we repeated the 400-user run (same script and settings, [raw data](performance-data/u400-after_stats.csv), [cluster log](performance-data/cluster-top-after.txt)).
+
+| 400 users | 1 replica | 2 replicas |
+| --- | --- | --- |
+| Requests/s | 173.0 | 173.5 |
+| Median / p95 / p99 | 88 / 320 / 880 ms | 110 / 730 / 2000 ms |
+| p95 `GET /api/users/me/friends` (user-service) | 92 ms | 100 ms |
+| p95 leaderboard / workout list (challenge-service) | 290 / 300 ms | 700 / 730 ms |
+| Average response size of `GET /api/workouts?week=` | 13.3 KB | 21.7 KB |
+| Failures | 51 (Keycloak logins) | 0 |
+| CPU challenge-service (all pods) | 0.91 cores | 1.06 cores (2 × ~0.53) |
+| CPU PostgreSQL / node total | 0.25 / 2.16 cores | 0.26 / 2.27 cores |
+
+**The two runs are not comparable, because the test data grew between them.** Every run logged workouts for the same 50 test accounts (about 2,700 in a 400-user run), and the data was not reset in between. Before the re-run each account had roughly twice as many workouts in the current week as before the first 400-user run: the weekly workout list grew from 13.3 to 21.7 KB per response, and the leaderboard counts more rows. Exactly these challenge-service endpoints got slower, while the user-service endpoint, whose data did not grow, stayed at about the same latency (92 → 100 ms). A test user logs over 100 workouts per week, far more than a real user (a few per week).
+
+What the re-run does show:
+
+- **Load balancing works:** both challenge-service pods used the same CPU (about 0.53 cores each).
+- **Logins waited instead of failing:** no connection timeouts this time; Keycloak logins took longer instead (median 2.6 s, p95 7.7 s). We could not collect Keycloak and Traefik logs during this run, so the reason for the difference to the first run is unknown.
+
+### New suspected bottleneck: growing data in the challenge-service queries (not worked on)
+
+With more workouts per user, the challenge-service endpoints that read workouts (`GET /api/workouts?week=` returns the whole week, the leaderboard counts every workout of every participant in the week) and the workout inserts got slower. This points at query cost and response size growing with the data, so the database side rather than the number of pods. We document this and do not change it in this project. Next steps would be:
+
+- reset the test data before every run (`create_users.py --delete`, then create again) and give the load test a realistic write rate, so runs are comparable;
+- a composite index on `workouts(user_id, performed_at)` for both queries;
+- paginate `GET /api/workouts` instead of returning the whole week;
+- then repeat the 1-replica / 2-replica comparison on identical data.
 
 ## Other observations
 
