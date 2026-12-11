@@ -7,7 +7,7 @@ from .. import events
 from ..accounts import delete_account, own_profile_or_404
 from ..auth import require_auth
 from ..extensions import db
-from ..models import Friendship, User
+from ..models import Friendship, PrivacyConsent, User
 from ..schemas import ExportSchema, UserSchema
 
 blp = Blueprint("profile", __name__, url_prefix="/api/users", description="Own profile and account")
@@ -70,7 +70,7 @@ def export_me():
     friendships = db.session.scalars(
         db.select(Friendship).where(or_(Friendship.requester_id == user.id, Friendship.addressee_id == user.id))
     ).all()
-    return {"profile": user, "friendships": friendships}
+    return {"profile": user, "friendships": friendships, "consent": db.session.get(PrivacyConsent, user.id)}
 
 
 @blp.route("/me", methods=["DELETE"])

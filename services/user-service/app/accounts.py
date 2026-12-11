@@ -6,7 +6,7 @@ from sqlalchemy import or_
 
 from . import events
 from .extensions import db
-from .models import Friendship, User
+from .models import Friendship, PrivacyConsent, User
 
 
 def delete_account(user_id: uuid.UUID) -> None:
@@ -14,11 +14,12 @@ def delete_account(user_id: uuid.UUID) -> None:
 
     Every step can be repeated safely, so a failed deletion can simply be retried.
     """
-    # Friendships are deleted explicitly instead of relying on ON DELETE CASCADE,
+    # Friendships and the consent are deleted explicitly instead of relying on ON DELETE CASCADE,
     # so the behaviour is the same in PostgreSQL and in the SQLite test database.
     db.session.execute(
         db.delete(Friendship).where(or_(Friendship.requester_id == user_id, Friendship.addressee_id == user_id))
     )
+    db.session.execute(db.delete(PrivacyConsent).where(PrivacyConsent.user_id == user_id))
     db.session.execute(db.delete(User).where(User.id == user_id))
     db.session.commit()
 

@@ -46,3 +46,13 @@ class Friendship(db.Model):
 
     requester: Mapped[User] = relationship(foreign_keys=[requester_id])
     addressee: Mapped[User] = relationship(foreign_keys=[addressee_id])
+
+
+class PrivacyConsent(db.Model):
+    """When a user agreed to which version of the privacy notice (one row per user, the latest agreement)."""
+
+    __tablename__ = "privacy_consents"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    version: Mapped[str] = mapped_column(String(20))
+    accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
