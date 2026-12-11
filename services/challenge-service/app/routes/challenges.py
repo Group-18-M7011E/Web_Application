@@ -7,8 +7,14 @@ from sqlalchemy import and_, func
 from ..auth import require_auth
 from ..exercises import personal_challenge
 from ..extensions import db
-from ..models import Challenge, ChallengeParticipant, UserProfile, Workout, are_friends
-from ..schemas import ChallengeCreateSchema, ChallengeSchema, LeaderboardRowSchema, PersonalChallengeSchema
+from ..models import Challenge, ChallengeInvitation, ChallengeParticipant, UserProfile, Workout, are_friends
+from ..schemas import (
+    ChallengeCreateSchema,
+    ChallengeSchema,
+    InvitationSchema,
+    LeaderboardRowSchema,
+    PersonalChallengeSchema,
+)
 from ..weeks import is_monday, week_bounds, week_start
 
 blp = Blueprint("challenges", __name__, url_prefix="/api/challenges", description="Weekly challenges between friends")
@@ -21,19 +27,27 @@ def _display_name():
 
 
 def _to_dict(challenge: Challenge) -> dict:
-    user_ids = [p.user_id for p in challenge.participants]
+    participant_ids = [p.user_id for p in challenge.participants]
+    invited_ids = [i.user_id for i in challenge.invitations]
     names = dict(
         db.session.execute(
-            db.select(UserProfile.user_id, UserProfile.display_name).where(UserProfile.user_id.in_(user_ids))
+            db.select(UserProfile.user_id, UserProfile.display_name).where(
+                UserProfile.user_id.in_(participant_ids + invited_ids)
+            )
         ).all()
     )
+
+    def people(user_ids):
+        return [{"user_id": uid, "display_name": names.get(uid, UNKNOWN_NAME)} for uid in user_ids]
+
     return {
         "id": challenge.id,
         "name": challenge.name,
         "creator_id": challenge.creator_id,
         "week_start": challenge.week_start,
         "created_at": challenge.created_at,
-        "participants": [{"user_id": uid, "display_name": names.get(uid, UNKNOWN_NAME)} for uid in user_ids],
+        "participants": people(participant_ids),
+        "invited": people(invited_ids),
     }
 
 
@@ -49,7 +63,7 @@ def _visible_challenge_or_abort(challenge_id: int) -> Challenge:
 
 
 @blp.route("", methods=["POST"])
-@blp.doc(security=BEARER, description="Creates a challenge for one week with friends of the creator.")
+@blp.doc(security=BEARER, description="Creates a challenge for one week and invites friends of the creator.")
 @blp.arguments(ChallengeCreateSchema)
 @blp.response(201, ChallengeSchema)
 @require_auth()
@@ -66,8 +80,10 @@ def create_challenge(data):
     if not_friends:
         abort(422, message="You can only invite friends", errors={"participant_ids": not_friends})
 
+    # The creator takes part right away; invited friends only after they accept.
     challenge = Challenge(name=data["name"], creator_id=me, week_start=data["week_start"])
-    challenge.participants = [ChallengeParticipant(user_id=uid) for uid in [me, *invited]]
+    challenge.participants = [ChallengeParticipant(user_id=me)]
+    challenge.invitations = [ChallengeInvitation(user_id=uid) for uid in invited]
     db.session.add(challenge)
     db.session.commit()
     return _to_dict(challenge)
@@ -85,6 +101,60 @@ def list_challenges():
         .order_by(Challenge.week_start.desc(), Challenge.id.desc())
     ).all()
     return [_to_dict(c) for c in challenges]
+
+
+@blp.route("/invitations", methods=["GET"])
+@blp.doc(security=BEARER, description="Challenges you are invited to and have not answered yet.")
+@blp.response(200, InvitationSchema(many=True))
+@require_auth()
+def list_invitations():
+    rows = db.session.execute(
+        db.select(ChallengeInvitation, Challenge, _display_name().label("creator_name"))
+        .join(Challenge, Challenge.id == ChallengeInvitation.challenge_id)
+        .outerjoin(UserProfile, UserProfile.user_id == Challenge.creator_id)
+        .where(ChallengeInvitation.user_id == g.user.id)
+        .order_by(ChallengeInvitation.invited_at.desc())
+    ).all()
+    return [
+        {
+            "challenge_id": challenge.id,
+            "name": challenge.name,
+            "week_start": challenge.week_start,
+            "creator_id": challenge.creator_id,
+            "creator_name": creator_name,
+            "invited_at": invitation.invited_at,
+        }
+        for invitation, challenge, creator_name in rows
+    ]
+
+
+def _own_invitation_or_404(challenge_id: int) -> ChallengeInvitation:
+    invitation = db.session.get(ChallengeInvitation, (challenge_id, g.user.id))
+    if invitation is None:
+        abort(404, message="No open invitation to this challenge")
+    return invitation
+
+
+@blp.route("/<int:challenge_id>/invitation/accept", methods=["POST"])
+@blp.doc(security=BEARER, description="Accept an invitation: you take part in the challenge from now on.")
+@blp.response(200, ChallengeSchema)
+@require_auth()
+def accept_invitation(challenge_id: int):
+    invitation = _own_invitation_or_404(challenge_id)
+    challenge = invitation.challenge
+    challenge.invitations.remove(invitation)  # delete-orphan: the invitation row is deleted
+    challenge.participants.append(ChallengeParticipant(user_id=g.user.id))
+    db.session.commit()
+    return _to_dict(challenge)
+
+
+@blp.route("/<int:challenge_id>/invitation", methods=["DELETE"])
+@blp.doc(security=BEARER, description="Decline an invitation.")
+@blp.response(204)
+@require_auth()
+def decline_invitation(challenge_id: int):
+    db.session.delete(_own_invitation_or_404(challenge_id))
+    db.session.commit()
 
 
 @blp.route("/personal", methods=["GET"])
