@@ -87,6 +87,9 @@ class Challenge(db.Model):
     participants: Mapped[list["ChallengeParticipant"]] = relationship(
         back_populates="challenge", cascade="all, delete-orphan"
     )
+    invitations: Mapped[list["ChallengeInvitation"]] = relationship(
+        back_populates="challenge", cascade="all, delete-orphan"
+    )
 
 
 class ChallengeParticipant(db.Model):
@@ -97,3 +100,15 @@ class ChallengeParticipant(db.Model):
     joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     challenge: Mapped[Challenge] = relationship(back_populates="participants")
+
+
+class ChallengeInvitation(db.Model):
+    """A friend invited to a challenge who has not accepted yet. Accepting turns it into a participant."""
+
+    __tablename__ = "challenge_invitations"
+
+    challenge_id: Mapped[int] = mapped_column(ForeignKey("challenges.id", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, index=True)
+    invited_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    challenge: Mapped[Challenge] = relationship(back_populates="invitations")

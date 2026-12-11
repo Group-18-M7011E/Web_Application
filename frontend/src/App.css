@@ -835,3 +835,46 @@ tr.me td {
     transition: none !important;
   }
 }
+
+/* ---------- privacy consent ---------- */
+.consent-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.consent-card {
+  max-width: 620px;
+}
+
+.consent-card h1 {
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  margin: 18px 0 10px;
+}
+
+.notice-list {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.notice-list li {
+  margin: 2px 0;
+}
+
+.consent-decline {
+  margin-top: 8px;
+  padding: 14px 16px;
+  background: var(--red-tint);
+  border-radius: 12px;
+}
+
+.notice {
+  margin-bottom: 18px;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 8px;
+}

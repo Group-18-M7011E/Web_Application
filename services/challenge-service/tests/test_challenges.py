@@ -44,6 +44,22 @@ def create(client, auth_header):
 
 
 @pytest.fixture
+def start(client, auth_header, create):
+    """Creates a challenge and lets every invited friend accept, so all of them take part."""
+
+    def _start(creator, invitees, **kwargs):
+        response = create(creator.token, [user.id for user in invitees], **kwargs)
+        assert response.status_code == 201, response.get_json()
+        challenge_id = response.get_json()["id"]
+        for user in invitees:
+            accepted = client.post(f"/api/challenges/{challenge_id}/invitation/accept", headers=auth_header(user.token))
+            assert accepted.status_code == 200, accepted.get_json()
+        return challenge_id
+
+    return _start
+
+
+@pytest.fixture
 def log(client, auth_header):
     def _log(user, performed_at=None):
         body = {"type": "strength", "duration_min": 30}
@@ -60,7 +76,7 @@ def leaderboard(client, auth_header, challenge_id, user):
     return [(row["display_name"], row["workouts"], row["rank"]) for row in response.get_json()]
 
 
-def test_create_with_friends_returns_201_and_includes_creator(users, create):
+def test_create_makes_creator_participant_and_invites_friends(users, create):
     response = create(users["alice"].token, [users["bob"].id, users["carol"].id])
 
     assert response.status_code == 201
@@ -68,7 +84,8 @@ def test_create_with_friends_returns_201_and_includes_creator(users, create):
     assert body["name"] == "December push"
     assert body["week_start"] == this_monday().isoformat()
     assert body["creator_id"] == users["alice"].id
-    assert sorted(p["display_name"] for p in body["participants"]) == ["Alice", "Bob", "Carol"]
+    assert [p["display_name"] for p in body["participants"]] == ["Alice"]
+    assert sorted(p["display_name"] for p in body["invited"]) == ["Bob", "Carol"]
 
 
 def test_create_with_non_friend_returns_422(users, create):
@@ -102,20 +119,21 @@ def test_duplicate_and_own_participant_ids_are_ignored(users, create):
 
     body = create(alice.token, [bob.id, bob.id, alice.id]).get_json()
 
-    assert sorted(p["user_id"] for p in body["participants"]) == sorted([alice.id, bob.id])
+    assert [p["user_id"] for p in body["participants"]] == [alice.id]
+    assert [p["user_id"] for p in body["invited"]] == [bob.id]
 
 
-def test_list_shows_only_my_challenges(client, users, create, auth_header):
-    create(users["alice"].token, [users["bob"].id], name="with bob")
-    create(users["alice"].token, [users["carol"].id], name="with carol")
+def test_list_shows_only_my_challenges(client, users, start, auth_header):
+    start(users["alice"], [users["bob"]], name="with bob")
+    start(users["alice"], [users["carol"]], name="with carol")
 
     response = client.get("/api/challenges", headers=auth_header(users["bob"].token))
 
     assert [c["name"] for c in response.get_json()] == ["with bob"]
 
 
-def test_get_as_participant_returns_200(client, users, create, auth_header):
-    challenge_id = create(users["alice"].token, [users["bob"].id]).get_json()["id"]
+def test_get_as_participant_returns_200(client, users, start, auth_header):
+    challenge_id = start(users["alice"], [users["bob"]])
 
     assert client.get(f"/api/challenges/{challenge_id}", headers=auth_header(users["bob"].token)).status_code == 200
 
@@ -138,9 +156,9 @@ def test_admin_can_view_any_challenge(client, users, create, auth_header, admin_
     assert client.get(f"/api/challenges/{challenge_id}", headers=auth_header(admin_token)).status_code == 200
 
 
-def test_leaderboard_counts_only_workouts_in_challenge_week(client, users, create, log, auth_header):
+def test_leaderboard_counts_only_workouts_in_challenge_week(client, users, start, log, auth_header):
     alice, bob, carol = users["alice"], users["bob"], users["carol"]
-    challenge_id = create(alice.token, [bob.id, carol.id]).get_json()["id"]
+    challenge_id = start(alice, [bob, carol])
     log(alice)
     log(alice)
     log(bob)
@@ -149,27 +167,27 @@ def test_leaderboard_counts_only_workouts_in_challenge_week(client, users, creat
     assert leaderboard(client, auth_header, challenge_id, alice) == [("Alice", 2, 1), ("Bob", 1, 2), ("Carol", 0, 3)]
 
 
-def test_leaderboard_includes_participant_with_zero_workouts(client, users, create, auth_header):
+def test_leaderboard_includes_participant_with_zero_workouts(client, users, start, auth_header):
     alice, bob = users["alice"], users["bob"]
-    challenge_id = create(alice.token, [bob.id]).get_json()["id"]
+    challenge_id = start(alice, [bob])
 
     assert leaderboard(client, auth_header, challenge_id, bob) == [("Alice", 0, 1), ("Bob", 0, 1)]
 
 
-def test_leaderboard_ties_share_a_rank(client, users, create, log, auth_header):
+def test_leaderboard_ties_share_a_rank(client, users, start, log, auth_header):
     alice, bob, carol = users["alice"], users["bob"], users["carol"]
-    challenge_id = create(alice.token, [bob.id, carol.id]).get_json()["id"]
+    challenge_id = start(alice, [bob, carol])
     log(alice)
     log(bob)
 
     assert leaderboard(client, auth_header, challenge_id, alice) == [("Alice", 1, 1), ("Bob", 1, 1), ("Carol", 0, 3)]
 
 
-def test_leaderboard_shows_placeholder_without_profile(client, users, create, make_token, seed_friends, auth_header):
+def test_leaderboard_shows_placeholder_without_profile(client, users, start, make_token, seed_friends, auth_header):
     # A friend whose user.upserted event has not arrived yet.
     stranger_id = str(uuid.uuid4())
     seed_friends(users["alice"].id, stranger_id)
-    challenge_id = create(users["alice"].token, [stranger_id]).get_json()["id"]
+    challenge_id = start(users["alice"], [User(stranger_id, make_token(sub=stranger_id, username="stranger"))])
 
     names = [name for name, _, _ in leaderboard(client, auth_header, challenge_id, users["alice"])]
 
@@ -193,8 +211,8 @@ def test_delete_by_creator_returns_204(client, users, create, auth_header):
     assert client.get("/api/challenges", headers=auth_header(users["bob"].token)).get_json() == []
 
 
-def test_delete_by_other_participant_returns_403(client, users, create, auth_header):
-    challenge_id = create(users["alice"].token, [users["bob"].id]).get_json()["id"]
+def test_delete_by_other_participant_returns_403(client, users, start, auth_header):
+    challenge_id = start(users["alice"], [users["bob"]])
 
     assert client.delete(f"/api/challenges/{challenge_id}", headers=auth_header(users["bob"].token)).status_code == 403
 

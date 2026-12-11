@@ -2,7 +2,8 @@
 
 Creates loadtest-001 ... loadtest-NNN in Keycloak, logs each one in once (PUT /api/users/me creates the
 profile), makes pairs of them friends (001+002, 003+004, ...) and lets the first of each pair create a
-challenge for the current week with the second. That way every virtual user has a leaderboard to poll.
+challenge for the current week and the second accepts the invitation. That way every virtual user has a
+leaderboard to poll.
 
   KEYCLOAK_ADMIN_PASSWORD=... python create_users.py --count 50            # create
   KEYCLOAK_ADMIN_PASSWORD=... python create_users.py --count 50 --delete   # remove everything again
@@ -105,6 +106,14 @@ def create(base: str, count: int, password: str) -> None:
             timeout=TIMEOUT,
         )
         print(f"challenge {username(a)} + {username(a + 1)}: {response.status_code}")
+        if response.ok:
+            # Invited friends take part only after accepting the invitation.
+            accepted = requests.post(
+                f"{base}/api/challenges/{response.json()['id']}/invitation/accept",
+                headers=auth(tokens[a + 1]),
+                timeout=TIMEOUT,
+            )
+            print(f"  {username(a + 1)} accepts: {accepted.status_code}")
 
 
 def delete(base: str, count: int, password: str) -> None:

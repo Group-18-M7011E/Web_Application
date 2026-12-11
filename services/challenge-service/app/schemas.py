@@ -68,6 +68,16 @@ class ChallengeSchema(Schema):
     week_start = fields.Date(dump_only=True)
     created_at = fields.DateTime(dump_only=True)
     participants = fields.List(fields.Nested(ParticipantSchema), dump_only=True)
+    invited = fields.List(fields.Nested(ParticipantSchema), dump_only=True)  # not accepted yet
+
+
+class InvitationSchema(Schema):
+    challenge_id = fields.Integer(dump_only=True)
+    name = fields.String(dump_only=True)
+    week_start = fields.Date(dump_only=True)
+    creator_id = fields.UUID(dump_only=True)
+    creator_name = fields.String(dump_only=True)
+    invited_at = fields.DateTime(dump_only=True)
 
 
 class LeaderboardRowSchema(Schema):

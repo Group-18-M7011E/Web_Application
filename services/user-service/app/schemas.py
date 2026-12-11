@@ -18,11 +18,28 @@ class FriendshipExportSchema(Schema):
     created_at = fields.DateTime(dump_only=True)
 
 
+class ConsentExportSchema(Schema):
+    version = fields.String(dump_only=True)
+    accepted_at = fields.DateTime(dump_only=True)
+
+
 class ExportSchema(Schema):
     """Everything the user-service stores about one user (GDPR right of access)."""
 
     profile = fields.Nested(UserSchema)
     friendships = fields.List(fields.Nested(FriendshipExportSchema))
+    consent = fields.Nested(ConsentExportSchema, allow_none=True)
+
+
+class ConsentSchema(Schema):
+    required_version = fields.String(dump_only=True)
+    accepted_version = fields.String(dump_only=True, allow_none=True)
+    accepted_at = fields.DateTime(dump_only=True, allow_none=True)
+    up_to_date = fields.Boolean(dump_only=True)
+
+
+class ConsentAcceptSchema(Schema):
+    version = fields.String(required=True, validate=validate.Length(min=1, max=20))
 
 
 class FriendRequestCreateSchema(Schema):

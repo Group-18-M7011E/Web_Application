@@ -5,10 +5,19 @@ the result is the same as delivering it once.
 """
 import uuid
 
-from sqlalchemy import or_
+from sqlalchemy import and_, or_
 
 from .extensions import db
-from .models import Challenge, ChallengeParticipant, FriendshipCopy, UserProfile, Workout, WorkoutExercise, ordered_pair
+from .models import (
+    Challenge,
+    ChallengeInvitation,
+    ChallengeParticipant,
+    FriendshipCopy,
+    UserProfile,
+    Workout,
+    WorkoutExercise,
+    ordered_pair,
+)
 
 MAX_NAME_LENGTH = 100
 
@@ -39,6 +48,18 @@ def _friendship_removed(payload: dict) -> None:
     db.session.execute(
         db.delete(FriendshipCopy).where(FriendshipCopy.user_a == user_a, FriendshipCopy.user_b == user_b)
     )
+    # Open invitations between the two expire: challenges may only include friends.
+    def created_by(creator):
+        return db.select(Challenge.id).where(Challenge.creator_id == creator)
+
+    db.session.execute(
+        db.delete(ChallengeInvitation).where(
+            or_(
+                and_(ChallengeInvitation.user_id == user_b, ChallengeInvitation.challenge_id.in_(created_by(user_a))),
+                and_(ChallengeInvitation.user_id == user_a, ChallengeInvitation.challenge_id.in_(created_by(user_b))),
+            )
+        )
+    )
 
 
 def _user_deleted(payload: dict) -> None:
@@ -49,6 +70,7 @@ def _user_deleted(payload: dict) -> None:
         db.session.delete(challenge)
     db.session.flush()
     db.session.execute(db.delete(ChallengeParticipant).where(ChallengeParticipant.user_id == user_id))
+    db.session.execute(db.delete(ChallengeInvitation).where(ChallengeInvitation.user_id == user_id))
     # Exercises first: a bulk delete skips ORM cascades, and SQLite (tests) does not enforce ON DELETE CASCADE.
     db.session.execute(
         db.delete(WorkoutExercise).where(
