@@ -60,8 +60,8 @@ flowchart TB
 | --- | --- | --- | --- |
 | frontend | Serves the SPA; sends security headers (CSP) | nginx-unprivileged | Deployment + Service |
 | keycloak | Accounts, login (Authorization Code + PKCE), roles, signs access tokens | Keycloak 26, realm `outlift` imported from [outlift-realm.json](../charts/outlift/files/outlift-realm.json) | Deployment + Service |
-| user-service | Profiles, friend requests and friendships, user search, GDPR export, account deletion, admin endpoints | Flask 3, flask-smorest, SQLAlchemy | Deployment (1 replica) + Service |
-| challenge-service | Workouts with exercises, weekly friend challenges, leaderboard, personal weekly challenge | Flask 3, flask-smorest, SQLAlchemy | Deployment (2 replicas) + Service |
+| user-service | Profiles, friend requests and friendships, user search, privacy consent, GDPR export, account deletion, admin endpoints | Flask 3, flask-smorest, SQLAlchemy | Deployment (1 replica) + Service |
+| challenge-service | Workouts with exercises, weekly friend challenges with invitations, leaderboard, personal weekly challenge | Flask 3, flask-smorest, SQLAlchemy | Deployment (2 replicas) + Service |
 | challenge-worker | Applies events from the user-service to the challenge-service database | Same image as challenge-service, command `python -m app.worker` | Deployment (1 replica) |
 | rabbitmq | Delivers events between the services | RabbitMQ 4 (management image) | StatefulSet + Service + volume |
 | postgres | One instance, one database per service plus one for Keycloak | PostgreSQL 16 | StatefulSet + Service + volume |
@@ -91,8 +91,8 @@ queue `challenge-service.events`, bound to `user.*` and `friendship.*`.
 | --- | --- | --- | --- |
 | `user.upserted` | a profile is created or updated (`PUT /api/users/me`, after every login) | `user_id`, `display_name` | creates or updates the row in `user_profiles` |
 | `friendship.created` | a friend request is accepted | `user_a`, `user_b` (smaller id first) | inserts the pair into its `friendships` copy |
-| `friendship.removed` | a friendship is removed | `user_a`, `user_b` | deletes the pair from the copy |
-| `user.deleted` | an account is deleted (by the user or an admin) | `user_id` | deletes the user's challenges, participations, workouts with exercises, friendships and profile |
+| `friendship.removed` | a friendship is removed | `user_a`, `user_b` | deletes the pair from the copy and open challenge invitations between the two |
+| `user.deleted` | an account is deleted (by the user or an admin) | `user_id` | deletes the user's challenges, participations, invitations, workouts with exercises, friendships and profile |
 
 Messages are persistent (`delivery_mode=2`) and the queue is durable, so events published while the worker
 is down wait in the queue. The worker acknowledges a message only after the database change is committed;
@@ -109,15 +109,20 @@ Keycloak admin API, with the service account of the confidential client `user-se
 
 1. **First login.** The SPA redirects to Keycloak (Authorization Code + PKCE). After login it calls
    `PUT /api/users/me`; the user-service creates the profile from the token claims and publishes
-   `user.upserted`; the worker stores the display name in the challenge-service database.
+   `user.upserted`; the worker stores the display name in the challenge-service database. The SPA then asks
+   `GET /api/users/me/consent` and shows the privacy notice until the user agrees (`POST /api/users/me/consent`)
+   or deletes the account.
 2. **Becoming friends.** User A sends a request (`POST /api/users/me/friend-requests`), user B accepts it.
    The user-service publishes `friendship.created`; from then on the challenge-service allows A and B to
    invite each other to challenges (it checks its local copy, no call to the user-service).
-3. **Logging a workout.** `POST /api/workouts` stores the workout and, for strength workouts, up to 10
+3. **Starting a challenge.** A creates a challenge and invites B (`POST /api/challenges`). A takes part right
+   away; B sees the invitation (`GET /api/challenges/invitations`) and appears on the leaderboard only after
+   accepting it (`POST /api/challenges/{id}/invitation/accept`).
+4. **Logging a workout.** `POST /api/workouts` stores the workout and, for strength workouts, up to 10
    exercise entries (weight × sets × reps). The friend leaderboard (`GET /api/challenges/{id}/leaderboard`,
    polled by the SPA every 10 seconds) and the personal challenge (`GET /api/challenges/personal`) are
    computed from these rows on every request.
-4. **Deleting an account.** `DELETE /api/users/me` deletes the profile and friendships in the user-service
+5. **Deleting an account.** `DELETE /api/users/me` deletes the profile and friendships in the user-service
    database, deletes the Keycloak account and publishes `user.deleted`; the worker then deletes everything
    about the user in the challenge-service database.
 

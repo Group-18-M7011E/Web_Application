@@ -175,5 +175,5 @@ fake event publisher, so they need no running PostgreSQL, Keycloak or RabbitMQ.
 | REQ22 | HTTPS everywhere with Let's Encrypt | TLS at the Ingress, HTTP → HTTPS redirect: [ingress.yaml](charts/outlift/templates/ingress.yaml), [certificates.md](docs/certificates.md) |
 | REQ23 | Certificate management and automatic renewal documented | [certificates.md](docs/certificates.md) |
 | REQ24 | GDPR considerations and privacy measures documented | [privacy-gdpr.md](docs/privacy-gdpr.md) |
-| REQ25 | How privacy measures are implemented | Data minimisation, export, deletion across all services: [privacy-gdpr.md](docs/privacy-gdpr.md) |
+| REQ25 | How privacy measures are implemented | Consent screen with stored notice version and time, data minimisation, invitations that must be accepted, complete data export, deletion across all services: [privacy-gdpr.md](docs/privacy-gdpr.md#consent) |
 | REQ26 | Ethical analysis | [ethics.md](docs/ethics.md) |

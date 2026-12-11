@@ -46,9 +46,13 @@ weekly cap on counted workouts, or counting active days instead of sessions, wou
 **Risk.** Users may share more than they intended.
 
 - Friendships need the other person's acceptance.
-- **Challenges do not.** The creator can add any friend to a challenge, and there is no way to leave it, so the
-  friend's workout count becomes visible to the other participants without being asked. Invitations that must
-  be accepted, and a "leave challenge" action, would make participation voluntary.
+- Challenges do too: the creator can only invite friends, and an invited friend takes part, with their workout
+  count visible to the others, only after accepting. Declining needs no reason and is not shown to anyone except
+  that the name disappears from the list of friends who have not answered.
+- Before using the app at all, users agree to a plain-language privacy notice, and can delete their account
+  instead (see [privacy-gdpr.md](privacy-gdpr.md#consent)).
+- Once accepted, a challenge cannot be left yet; a "leave challenge" action would make participation fully
+  voluntary.
 - When a user deletes their account, the challenges they created are deleted for all participants. This
   protects the deleted user's data but removes the others' shared history; transferring the challenge to
   another participant would be fairer.

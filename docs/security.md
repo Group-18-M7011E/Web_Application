@@ -31,8 +31,9 @@ know about and accepted. Data protection (GDPR) is in [privacy-gdpr.md](privacy-
 - **Ownership checks** in the queries themselves: workouts are always selected with
   `user_id = <id from the token>`, so another user's workout answers `404`; only participants (or an admin)
   can read a challenge and its leaderboard (`403` otherwise); only the creator or an admin can delete a
-  challenge; only the addressee can accept a friend request; challenges can only include friends of the
-  creator (`422`).
+  challenge; only the addressee can accept a friend request; challenges can only invite friends of the
+  creator (`422`), and only the invited user can accept or decline their invitation (it is looked up by the
+  user id from the token).
 - The user id always comes from the verified token (`sub`), never from the request body.
 
 ## Input validation

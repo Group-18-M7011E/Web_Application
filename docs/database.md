@@ -40,6 +40,7 @@ the SQL text.
 erDiagram
     users ||--o{ friendships : "sends (requester_id)"
     users ||--o{ friendships : "receives (addressee_id)"
+    users ||--o| privacy_consents : "agrees (ON DELETE CASCADE)"
     users {
         uuid id PK "Keycloak user id (sub claim)"
         varchar(50) username UK
@@ -53,6 +54,11 @@ erDiagram
         enum status "pending or accepted"
         timestamptz created_at
     }
+    privacy_consents {
+        uuid user_id PK,FK
+        varchar(20) version "version of the privacy notice"
+        timestamptz accepted_at
+    }
 ```
 
 - `users.id` is Keycloak's user id, so the user-service stores no passwords or login data.
@@ -60,6 +66,8 @@ erDiagram
   Constraints: `UNIQUE (requester_id, addressee_id)`, `CHECK (requester_id <> addressee_id)`, foreign keys to
   `users` with `ON DELETE CASCADE`. The API also refuses a second request between the same two users in
   either direction with 409 ([friends.py](../services/user-service/app/routes/friends.py)).
+- `privacy_consents` records which version of the privacy notice a user agreed to and when (one row per user,
+  overwritten when they agree to a newer version), see [privacy-gdpr.md](privacy-gdpr.md#consent).
 
 ## Database `challenges` (challenge-service)
 
@@ -67,6 +75,7 @@ erDiagram
 erDiagram
     workouts ||--o{ workout_exercises : "has (ON DELETE CASCADE)"
     challenges ||--|{ challenge_participants : "has (ON DELETE CASCADE)"
+    challenges ||--o{ challenge_invitations : "has (ON DELETE CASCADE)"
     user_profiles {
         uuid user_id PK "copy, from user.upserted"
         varchar(100) display_name
@@ -103,6 +112,11 @@ erDiagram
         uuid user_id PK
         timestamptz joined_at
     }
+    challenge_invitations {
+        int challenge_id PK,FK
+        uuid user_id PK "indexed"
+        timestamptz invited_at
+    }
 ```
 
 - `user_profiles` and `friendships` are the copies filled by the worker. A friendship is stored once per
@@ -112,6 +126,10 @@ erDiagram
 - `workout_exercises` holds the strength exercises of a workout. The ranges in the diagram (0–500 kg,
   1–20 sets, 1–100 reps, at most 10 entries per workout, only for workouts of type `strength`) are checked by
   the API schemas ([schemas.py](../services/challenge-service/app/schemas.py)) before anything is written.
+- A new challenge has the creator as its only participant; every invited friend gets a row in
+  `challenge_invitations`. Accepting deletes the invitation and adds a participant row, declining deletes the
+  invitation. Invitations are a table of their own instead of a status column in `challenge_participants`, so
+  the leaderboard query stays unchanged (it only reads participants) and the change needed no migration.
 - `challenges.week_start` is always a Monday; weeks run in UTC from Monday 00:00 to the next Monday 00:00
   ([weeks.py](../services/challenge-service/app/weeks.py)).
 
@@ -137,7 +155,8 @@ Each service creates missing tables at startup with SQLAlchemy's `create_all`. S
 two challenge-service replicas start at the same time, so the call runs inside a PostgreSQL advisory lock
 (`pg_advisory_xact_lock(7011)`): one process creates the tables, the others wait and then find them.
 
-We use no migration tool. `create_all` adds new tables (this is how `workout_exercises` was added) but
+We use no migration tool. `create_all` adds new tables (this is how `workout_exercises`, `privacy_consents`
+and `challenge_invitations` were added) but
 never changes existing ones. Adding or changing a column in an existing table would need a manual
 `ALTER TABLE` or a migration tool such as Alembic; for this project we accepted that.
 
@@ -146,9 +165,9 @@ never changes existing ones. Adding or changing a column in an existing table wo
 | Event | What is deleted |
 | --- | --- |
 | A workout is deleted | the workout and its exercise entries |
-| A challenge is deleted (by its creator or an admin) | the challenge and its participants |
-| A friendship is removed | the friendship row; `friendship.removed` deletes the copy |
-| An account is deleted | in `users`: the profile and all its friendships; in Keycloak: the account; via `user.deleted` in `challenges`: the challenges the user created, the user's participations, workouts, exercise entries, friendship copies and profile copy |
+| A challenge is deleted (by its creator or an admin) | the challenge, its participants and its open invitations |
+| A friendship is removed | the friendship row; `friendship.removed` deletes the copy and open invitations between the two |
+| An account is deleted | in `users`: the profile, all its friendships and the privacy consent; in Keycloak: the account; via `user.deleted` in `challenges`: the challenges the user created, the user's participations, invitations, workouts, exercise entries, friendship copies and profile copy |
 
 Where the tests run on SQLite, which does not enforce `ON DELETE CASCADE` by default, the code deletes
 dependent rows explicitly, so the behaviour is the same in both databases.

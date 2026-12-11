@@ -30,7 +30,9 @@ browser's developer tools, `Authorization` header of any API request).
 | --- | --- | --- |
 | `PUT /me` | Creates or updates the own profile from the token (called after every login); publishes `user.upserted` | 201 created, 200 updated, 409 username belongs to another account |
 | `GET /me` | Own profile | 200, 404 no profile yet |
-| `GET /me/export` | Everything the user-service stores about the user: profile and friendships | 200 |
+| `GET /me/export` | Everything the user-service stores about the user: profile, friendships and privacy consent | 200 |
+| `GET /me/consent` | Which version of the privacy notice the user agreed to, and when; `up_to_date` says whether it is the current one | 200, 404 no profile yet |
+| `POST /me/consent` `{version}` | Agrees to the privacy notice; only the current version is accepted | 200, 404, 422 other version |
 | `DELETE /me` | Deletes the account everywhere (database, Keycloak, `user.deleted`) | 204 |
 | `GET /search?q=` | Other users whose username contains `q` (2–50 characters, case-insensitive, max. 20 results) | 200, 422 |
 | `POST /me/friend-requests` `{username}` | Sends a friend request | 201, 404 unknown user, 409 request or friendship exists, 422 own username |
@@ -50,10 +52,13 @@ browser's developer tools, `Authorization` header of any API request).
 | `POST /api/workouts` `{type, duration_min, note?, performed_at?, exercises?}` | Logs a workout; `exercises` is a list of `{exercise, weight_kg, sets, reps}`, at most 10, only for `type: "strength"` | 201, 422 |
 | `GET /api/workouts?week=` | Own workouts with their exercises, newest first; without `week` all own workouts | 200 |
 | `DELETE /api/workouts/{id}` | Deletes an own workout and its exercises | 204, 404 not found or not own |
-| `POST /api/challenges` `{name, week_start, participant_ids}` | Creates a weekly friend challenge; the creator always takes part | 201, 422 not a Monday, past week, or a participant is not a friend |
+| `POST /api/challenges` `{name, week_start, participant_ids}` | Creates a weekly friend challenge; the creator takes part right away, the listed friends are invited | 201, 422 not a Monday, past week, or an invitee is not a friend |
+| `GET /api/challenges/invitations` | Challenges the user is invited to and has not answered | 200 |
+| `POST /api/challenges/{id}/invitation/accept` | Accepts an invitation; the user takes part from now on | 200, 404 no open invitation |
+| `DELETE /api/challenges/{id}/invitation` | Declines an invitation | 204, 404 no open invitation |
 | `GET /api/challenges` | Challenges the user takes part in | 200 |
 | `GET /api/challenges/personal` | The user's personal weekly challenge (see below) | 200 |
-| `GET /api/challenges/{id}` | One challenge with its participants | 200, 403 not a participant (admins may), 404 |
+| `GET /api/challenges/{id}` | One challenge with its participants and the invited friends who have not accepted yet | 200, 403 not a participant (admins may), 404 |
 | `GET /api/challenges/{id}/leaderboard` | Workouts per participant in the challenge week, ranked; equal counts share a rank | 200, 403, 404 |
 | `DELETE /api/challenges/{id}` | Deletes a challenge (creator or admin) | 204, 403, 404 |
 | `GET /api/challenges/health` | Liveness and readiness probe, no token | 200 |
