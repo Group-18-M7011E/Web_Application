@@ -1,11 +1,12 @@
 import { type FormEvent, useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api, errorText } from '../api'
-import type { Challenge, User } from '../types'
+import type { Challenge, Invitation, User } from '../types'
 import { mondayUtc } from '../weeks'
 
 export default function Challenges() {
   const [challenges, setChallenges] = useState<Challenge[]>([])
+  const [invitations, setInvitations] = useState<Invitation[]>([])
   const [friends, setFriends] = useState<User[]>([])
   const [name, setName] = useState('')
   const [week, setWeek] = useState(mondayUtc())
@@ -15,6 +16,7 @@ export default function Challenges() {
   const load = useCallback(async () => {
     try {
       setChallenges(await api<Challenge[]>('/api/challenges'))
+      setInvitations(await api<Invitation[]>('/api/challenges/invitations'))
       setFriends(await api<User[]>('/api/users/me/friends'))
     } catch (e) {
       setError(errorText(e))
@@ -42,10 +44,48 @@ export default function Challenges() {
     }
   }
 
+  // Invited friends take part only after they accept (or the invitation is gone after declining).
+  async function answer(invitation: Invitation, accept: boolean) {
+    setError('')
+    try {
+      const path = `/api/challenges/${invitation.challenge_id}/invitation`
+      await api(accept ? `${path}/accept` : path, { method: accept ? 'POST' : 'DELETE' })
+      await load()
+    } catch (e) {
+      setError(errorText(e))
+    }
+  }
+
   return (
     <section>
+      {invitations.length > 0 && (
+        <>
+          <h2>Invitations</h2>
+          <ul className="list">
+            {invitations.map((invitation) => (
+              <li key={invitation.challenge_id}>
+                <span>
+                  <strong>{invitation.creator_name}</strong> invited you to <strong>{invitation.name}</strong>
+                  <span className="muted"> (week of {invitation.week_start})</span>
+                </span>
+                <span className="row-actions">
+                  <button className="small" onClick={() => answer(invitation, true)}>
+                    Accept
+                  </button>
+                  <button className="secondary small" onClick={() => answer(invitation, false)}>
+                    Decline
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
       <h2>New weekly challenge</h2>
-      <p className="muted">Whoever logs the most workouts in that week (Monday–Sunday, UTC) wins.</p>
+      <p className="muted">
+        Whoever logs the most workouts in that week (Monday–Sunday, UTC) wins. Invited friends join once they accept.
+      </p>
       <form onSubmit={create} className="panel">
         <div className="row">
           <input placeholder="Name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} required />
@@ -74,6 +114,7 @@ export default function Challenges() {
             <Link to={`/challenges/${c.id}`}>{c.name}</Link>
             <span className="muted">
               week of {c.week_start} · {c.participants.length} participants
+              {c.invited.length > 0 && `, ${c.invited.length} invited`}
             </span>
           </li>
         ))}

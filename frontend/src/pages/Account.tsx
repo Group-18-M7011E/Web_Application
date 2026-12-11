@@ -1,21 +1,34 @@
 import { useEffect, useState } from 'react'
 import { api, errorText } from '../api'
 import { logout } from '../auth'
-import type { User } from '../types'
+import { PrivacyNoticeText } from '../privacy'
+import type { Challenge, Consent, Invitation, User, Workout } from '../types'
 
 export default function Account() {
   const [profile, setProfile] = useState<User | null>(null)
+  const [consent, setConsent] = useState<Consent | null>(null)
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
     api<User>('/api/users/me').then(setProfile, (e) => setError(errorText(e)))
+    api<Consent>('/api/users/me/consent').then(setConsent, (e) => setError(errorText(e)))
   }, [])
 
-  // GDPR right of access: download everything the user-service stores about you as a JSON file.
+  // GDPR right of access: everything both services store about you, in one JSON file.
   async function exportData() {
     try {
-      const data = await api<unknown>('/api/users/me/export')
+      const [userService, workouts, challenges, invitations] = await Promise.all([
+        api<unknown>('/api/users/me/export'),
+        api<Workout[]>('/api/workouts'),
+        api<Challenge[]>('/api/challenges'),
+        api<Invitation[]>('/api/challenges/invitations'),
+      ])
+      const data = {
+        exported_at: new Date().toISOString(),
+        user_service: userService, // profile, friendships, privacy consent
+        challenge_service: { workouts, challenges, invitations }, // workouts with exercises, challenges
+      }
       const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
       const link = document.createElement('a')
       link.href = url
@@ -45,10 +58,12 @@ export default function Account() {
           {profile.display_name} <span className="muted">@{profile.username} · member since {profile.created_at.slice(0, 10)}</span>
         </p>
       )}
-      <p className="muted">
-        Outlift stores only your username, display name, friends and workouts. Workouts are visible only to friends who
-        share a challenge with you.
-      </p>
+      <div className="panel notice">
+        <PrivacyNoticeText />
+        {consent?.accepted_at && (
+          <p className="muted">You agreed to this notice on {new Date(consent.accepted_at).toLocaleString()}.</p>
+        )}
+      </div>
       <button onClick={exportData}>Download my data</button>{' '}
       {!confirming ? (
         <button className="secondary" onClick={() => setConfirming(true)}>

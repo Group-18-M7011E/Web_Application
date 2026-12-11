@@ -33,12 +33,31 @@ export type PersonalGoal = {
 
 export type PersonalChallenge = { week_start: string; goals: PersonalGoal[]; reached: number; total: number }
 
+export type Person = { user_id: string; display_name: string }
+
 export type Challenge = {
   id: number
   name: string
   creator_id: string
   week_start: string
-  participants: { user_id: string; display_name: string }[]
+  participants: Person[]
+  invited: Person[] // invited friends who have not accepted yet
+}
+
+export type Invitation = {
+  challenge_id: number
+  name: string
+  week_start: string
+  creator_id: string
+  creator_name: string
+  invited_at: string
+}
+
+export type Consent = {
+  required_version: string
+  accepted_version: string | null
+  accepted_at: string | null
+  up_to_date: boolean
 }
 
 export type LeaderboardRow = { rank: number; user_id: string; display_name: string; workouts: number }

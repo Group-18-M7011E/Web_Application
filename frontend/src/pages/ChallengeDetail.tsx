@@ -72,6 +72,9 @@ export default function ChallengeDetail() {
           ))}
         </tbody>
       </table>
+      {challenge.invited.length > 0 && (
+        <p className="muted">Waiting for: {challenge.invited.map((person) => person.display_name).join(', ')}</p>
+      )}
       <p className="muted">Updated {updatedAt} · refreshes every {REFRESH_MS / 1000} s</p>
       {(challenge.creator_id === currentUserId() || isAdmin()) && (
         <button className="secondary" onClick={remove}>
