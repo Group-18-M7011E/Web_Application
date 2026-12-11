@@ -18,7 +18,6 @@ Live: https://group-18-m7011e-ltu.se
 | Privacy and GDPR | [docs/privacy-gdpr.md](docs/privacy-gdpr.md) |
 | Ethical considerations | [docs/ethics.md](docs/ethics.md) |
 | Load test and performance analysis | [docs/performance.md](docs/performance.md) |
-| Original design and plans | [docs/design/](docs/design/) |
 
 ## Repository layout
 
@@ -34,6 +33,7 @@ deploy/apparmor/             AppArmor profile for the PostgreSQL and RabbitMQ po
 loadtest/                    Locust load test and test-user script
 dev/                         Smoke-test scripts against a local stack
 docs/                        Documentation (see above)
+Report/                      Project proposal from the design seminar
 .github/workflows/           CI/CD pipeline
 docker-compose.yml           Local PostgreSQL, RabbitMQ and Keycloak for development
 ```
@@ -151,7 +151,7 @@ fake event publisher, so they need no running PostgreSQL, Keycloak or RabbitMQ.
 
 | REQ | Requirement (short) | Where it is met |
 | --- | --- | --- |
-| REQ1 | Approved project proposal | Proposal presented in the design seminar and approved; changes since then are listed in the mid-term report and in [docs/design/](docs/design/) |
+| REQ1 | Approved project proposal | Proposal presented in the design seminar and approved ([Report/Project18_Proposal.pptx](Report/Project18_Proposal.pptx)); changes since then are listed in the mid-term report |
 | REQ2 | At least two types of dynamic behaviour | User-specific content (own workouts, friends, challenges, personal goals); real-time data: the leaderboard refreshes every 10 s while friends log workouts ([ChallengeDetail.tsx](frontend/src/pages/ChallengeDetail.tsx)); adaptive goals computed from the user's previous week ([exercises.py](services/challenge-service/app/exercises.py)). See [architecture.md](docs/architecture.md#main-flows) |
 | REQ3 | Frontend with a modern framework | React 19 + TypeScript (Vite): [frontend/](frontend/) |
 | REQ4 | Backend API in Node.js, Python, Rust or Go | Python (Flask, flask-smorest): [services/](services/) |
