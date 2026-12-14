@@ -33,7 +33,7 @@ deploy/apparmor/             AppArmor profile for the PostgreSQL and RabbitMQ po
 loadtest/                    Locust load test and test-user script
 dev/                         Smoke-test scripts against a local stack
 docs/                        Documentation (see above)
-Report/                      Project proposal from the design seminar
+Report/                      Project proposal, final report (PDF) and 3-minute demo video
 .github/workflows/           CI/CD pipeline
 docker-compose.yml           Local PostgreSQL, RabbitMQ and Keycloak for development
 ```
