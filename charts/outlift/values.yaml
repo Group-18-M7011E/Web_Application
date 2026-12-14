@@ -32,7 +32,7 @@ userService:
   image:
     repository: ghcr.io/group-18-m7011e/outlift-user-service
     # CI replaces this with the commit SHA after every successful build on main.
-    tag: 1ec93ca840a270823055de86ad6fa60f2d5205d5
+    tag: bf5ee9e099887e39c6e44dcc08f6bdf0f9368f53
   port: 5000
   resources:
     requests: {cpu: 50m, memory: 128Mi}
@@ -43,7 +43,7 @@ challengeService:
   image:
     repository: ghcr.io/group-18-m7011e/outlift-challenge-service
     # CI replaces this with the commit SHA after every successful build on main.
-    tag: 1ec93ca840a270823055de86ad6fa60f2d5205d5
+    tag: bf5ee9e099887e39c6e44dcc08f6bdf0f9368f53
   port: 5000
   resources:
     requests: {cpu: 50m, memory: 128Mi}
@@ -59,7 +59,7 @@ frontend:
   image:
     repository: ghcr.io/group-18-m7011e/outlift-frontend
     # CI replaces this with the commit SHA after every successful build on main.
-    tag: 1ec93ca840a270823055de86ad6fa60f2d5205d5
+    tag: bf5ee9e099887e39c6e44dcc08f6bdf0f9368f53
   port: 8080
   resources:
     requests: {cpu: 10m, memory: 32Mi}
