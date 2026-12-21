@@ -129,3 +129,54 @@ td {
 tr.me {
   font-weight: 600;
 }
+
+.card {
+  background: white;
+  border: 1px solid #e3e8ec;
+  border-radius: 8px;
+  padding: 4px 16px 16px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.goal {
+  margin-top: 10px;
+}
+
+.goal-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.bar {
+  height: 8px;
+  background: #e3e8ec;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.fill {
+  height: 100%;
+  background: #1f6feb;
+}
+
+.fill.done {
+  background: #1a7f37;
+}
+
+.exercises {
+  display: block;
+  font-size: 0.9rem;
+  color: #5b6b78;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
